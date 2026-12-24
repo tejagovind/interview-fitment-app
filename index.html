@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Interview Fitment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">TECHNICAL ASSESSMENT</p>
+        <h1>Interview Fitment</h1>
+        <p class="sub">Select questions live, rate answers, and get an instant score.</p>
+      </div>
+      <button id="resetBtn" class="btn btn-quiet">Reset session</button>
+    </header>
+
+    <section id="setup" class="panel setup">
+      <div>
+        <h2>Start interview</h2>
+        <p class="muted">Choose any difficulty while interviewing. Mix Beginner, Intermediate and Advanced questions in one session.</p>
+      </div>
+      <div class="level-options"><div class="level-card"><span><strong>All difficulty levels available</strong><small>No level is locked. Select questions from any level whenever needed.</small></span></div></div>
+      <button id="beginBtn" class="btn btn-primary">Start interview</button>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="stats">
+        <article class="stat"><span>Questions asked</span><strong id="askedCount">0</strong></article>
+        <article class="stat"><span>Rated questions</span><strong id="ratedCount">0</strong></article>
+        <article class="stat"><span>Overall score</span><strong id="overallScore">—</strong></article>
+        <article class="stat"><span>Levels used</span><strong id="currentLevel">Intermediate</strong></article>
+      </div>
+
+      <div class="layout">
+        <section class="panel picker">
+          <div class="section-heading">
+            <div><h2>Question selection</h2><p class="muted">Choose questions as you go. No fixed interview list.</p></div>
+            <span id="bankCount" class="count-pill">150+ questions</span>
+          </div>
+          <div class="filters">
+            <label>Technology
+              <select id="categoryFilter"></select>
+            </label>
+            <label>Difficulty
+              <select id="difficultyFilter">
+                <option value="All">All levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="search-label">Search
+              <input id="searchInput" type="search" placeholder="Find a question...">
+            </label>
+          </div>
+          <div id="questionBank" class="question-bank"></div>
+        </section>
+
+        <section class="panel evaluation">
+          <div class="section-heading">
+            <div><h2>Live evaluation</h2><p class="muted">Rate each answer immediately after asking.</p></div>
+            <button id="clearQuestionsBtn" class="btn btn-quiet btn-small">Clear asked</button>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">＋</div>
+            <strong>No questions selected yet</strong>
+            <p>Pick a question from the bank to add it to your live interview.</p>
+          </div>
+          <div id="askedQuestions"></div>
+          <div class="score-breakdown">
+            <div class="section-heading"><h3>Score by technology</h3><span class="muted tiny">Rated questions only</span></div>
+            <div id="categoryScores" class="category-scores"><p class="muted tiny">Scores appear after you rate answers.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel final-panel">
+        <div class="section-heading">
+          <div><h2>Assessment summary</h2><p class="muted">Live score based on your manual ratings.</p></div>
+          <button id="printBtn" class="btn btn-primary">Print / Save PDF</button>
+        </div>
+        <div id="summaryText" class="summary-text">Start asking questions to build the assessment.</div>
+      </section>
+    </section>
+    <footer>Scores: Perfect 100 · Good 75 · Partially correct 40 · Not answered 0. Theory answers and DSA examples are expandable under each question.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+{
+  "levels": {
+    "Beginner": [
+      {
+        "question": "Reverse the characters in a string.",
+        "code": "function reverseString(value) {\n  // Write your solution here\n}\n\nconsole.log(reverseString('hello'));",
+        "examples": [
+          {
+            "input": "\"hello\"",
+            "output": "\"olleh\""
+          },
+          {
+            "input": "\"kamlesh\"",
+            "output": "\"hselmak\""
+          },
+          {
+            "input": "\"UI Developer\"",
+            "output": "\"repoleveD IU\""
+          }
+        ]
+      },
+      {
+        "question": "Find the largest number in an array.",
+        "code": "function largest(arr) { if (!arr.length) return undefined; return Math.max(...arr); }",
+        "examples": []
+      },
+      {
+        "question": "Remove duplicate values from an array.",
+        "code": "function unique(arr) { return [...new Set(arr)]; }",
+        "examples": []
+      },
+      {
+        "question": "Count how many times a value appears in an array.",
+        "code": "function countValue(arr, target) { return arr.filter(x => x === target).length; }",
+        "examples": []
+      },
+      {
+        "question": "Check whether a string is a palindrome.",
+        "code": "function isPalindrome(s) { const v = s.toLowerCase().replace(/[^a-z0-9]/g, ''); return v === [...v].reverse().join(''); }",
+        "examples": []
+      },
+      {
+        "question": "Find the second largest distinct number in an array.",
+        "code": "function secondLargest(arr) { const a = [...new Set(arr)].sort((x,y) => y-x); return a.length < 2 ? undefined : a[1]; }",
+        "examples": []
+      },
+      {
+        "question": "Capitalize the first letter of every word in a sentence.",
+        "code": "function titleCase(s) { return s.replace(/\\b\\w/g, c => c.toUpperCase()); }",
+        "examples": []
+      },
+      {
+        "question": "Count the vowels in a string.",
+        "code": "function countVowels(s) { return (s.match(/[aeiou]/gi) || []).length; }",
+        "examples": []
+      },
+      {
+        "question": "Move all zero values to the end while preserving the order of other values.",
+        "code": "function moveZeros(arr) { return [...arr.filter(x => x !== 0), ...arr.filter(x => x === 0)]; }",
+        "examples": []
+      },
+      {
+        "question": "Find the missing number from an array containing values 1 through n with one value missing.",
+        "code": "function missingNumber(arr, n) { return n * (n + 1) / 2 - arr.reduce((sum, x) => sum + x, 0); }",
+        "examples": []
+      }
+    ],
+    "Intermediate": [
+      {
+        "question": "Reverse each word in a sentence while keeping word order unchanged.",
+        "code": "function reverseWords(sentence) {\n  // Write your solution here\n}\n\nconsole.log(reverseWords('my name is kamlesh'));",
+        "examples": [
+          {
+            "input": "my name is kamlesh",
+            "output": "ym eman si hselmak"
+          },
+          {
+            "input": "hello world",
+            "output": "olleh dlrow"
+          },
+          {
+            "input": "JavaScript is fun",
+            "output": "tpircSavaJ si nuf"
+          }
+        ]
+      },
+      {
+        "question": "Return only objects whose id occurs exactly once in an array.",
+        "code": "function findUniqueObjects(items) {\n  // Write your solution here\n}\n\nconsole.log(findUniqueObjects([{id: 1}, {id: 2}, {id: 2}, {id: 3}]));",
+        "examples": [
+          {
+            "input": "[{id:1},{id:2},{id:2},{id:2},{id:2},{id:3}]",
+            "output": "[{id:1},{id:3}]"
+          },
+          {
+            "input": "[{id:5},{id:5},{id:7}]",
+            "output": "[{id:7}]"
+          },
+          {
+            "input": "[{id:1},{id:2},{id:3}]",
+            "output": "[{id:1},{id:2},{id:3}]"
+          }
+        ]
+      },
+      {
+        "question": "Find the first non-repeating character in a string.",
+        "code": "function firstUniqueCharacter(value) {\n  // Write your solution here\n}\n\nconsole.log(firstUniqueCharacter('swiss'));",
+        "examples": [
+          {
+            "input": "\"swiss\"",
+            "output": "\"w\""
+          },
+          {
+            "input": "\"aabbcdde\"",
+            "output": "\"c\""
+          },
+          {
+            "input": "\"aabb\"",
+            "output": "No non-repeating character"
+          }
+        ]
+      },
+      {
+        "question": "Given an array and target, return indices of two values that sum to target.",
+        "code": "function twoSum(nums, target) {\n  // Write your solution here\n}\n\nconsole.log(twoSum([2, 7, 11, 15], 9));",
+        "examples": [
+          {
+            "input": "nums=[2,7,11,15], target=9",
+            "output": "[0,1]"
+          },
+          {
+            "input": "nums=[3,2,4], target=6",
+            "output": "[1,2]"
+          },
+          {
+            "input": "nums=[3,3], target=6",
+            "output": "[0,1]"
+          }
+        ]
+      },
+      {
+        "question": "Check whether a string is a palindrome.",
+        "code": "function isPalindrome(str) {\n  // Write your solution here\n}\n\nconsole.log(isPalindrome('racecar'));",
+        "examples": [
+          {
+            "input": "\"racecar\"",
+            "output": "true"
+          },
+          {
+            "input": "\"hello\"",
+            "output": "false"
+          },
+          {
+            "input": "\"A man a plan a canal Panama\"",
+            "output": "true"
+          }
+        ]
+      },
+      {
+        "question": "Reverse an array in place.",
+        "code": "function reverseArray(arr) {\n  // Write your solution here\n}\n\nlet array = [1, 2, 3, 4, 5]; reverseArray(array); console.log(array);",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5]",
+            "output": "[5,4,3,2,1]"
+          },
+          {
+            "input": "[1,1,2,2,3,3]",
+            "output": "[3,3,2,2,1,1]"
+          }
+        ]
+      },
+      {
+        "question": "Remove duplicate values from an array.",
+        "code": "function removeDuplicates(arr) {\n  // Write your solution here\n}\n\nconsole.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));",
+        "examples": [
+          {
+            "input": "[1,2,2,3,4,4,5]",
+            "output": "[1,2,3,4,5]"
+          },
+          {
+            "input": "\"hello world\"",
+            "output": "\"helo wrd\""
+          }
+        ]
+      },
+      {
+        "question": "Count character frequency in a string.",
+        "code": "function charFrequency(str) {\n  // Write your solution here\n}\n\nconsole.log(charFrequency('hello'));",
+        "examples": [
+          {
+            "input": "\"hello\"",
+            "output": "{\"h\":1,\"e\":1,\"l\":2,\"o\":1}"
+          },
+          {
+            "input": "\"mississippi\"",
+            "output": "{\"m\":1,\"i\":5,\"s\":4,\"p\":2}"
+          }
+        ]
+      },
+      {
+        "question": "Check whether two strings are anagrams.",
+        "code": "function areAnagrams(str1, str2) {\n  // Write your solution here\n}\n\nconsole.log(areAnagrams('listen', 'silent'));",
+        "examples": [
+          {
+            "input": "\"listen\",\"silent\"",
+            "output": "true"
+          },
+          {
+            "input": "\"hello\",\"world\"",
+            "output": "false"
+          }
+        ]
+      },
+      {
+        "question": "Find the maximum value in an array.",
+        "code": "function findMax(arr) {\n  // Write your solution here\n}\n\nconsole.log(findMax([1, 2, 3, 4, 5]));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5]",
+            "output": "5"
+          },
+          {
+            "input": "[-1,-2,-3,-4,-5]",
+            "output": "-1"
+          }
+        ]
+      },
+      {
+        "question": "Flatten a nested array.",
+        "code": "function flattenArray(arr) {\n  // Write your solution here\n}\n\nconsole.log(flattenArray([[1, 2], [3, 4], [5]]));",
+        "examples": [
+          {
+            "input": "[[1,2],[3,4],[5]]",
+            "output": "[1,2,3,4,5]"
+          },
+          {
+            "input": "[\"a\",\"b\",[\"c\",\"d\"],\"e\"]",
+            "output": "[\"a\",\"b\",\"c\",\"d\",\"e\"]"
+          }
+        ]
+      },
+      {
+        "question": "Move zeroes to the end of an array.",
+        "code": "function moveZeroes(arr) {\n  // Write your solution here\n}\n\nconsole.log(moveZeroes([0, 1, 0, 3, 12]));",
+        "examples": [
+          {
+            "input": "[0,1,0,3,12]",
+            "output": "[1,3,12,0,0]"
+          },
+          {
+            "input": "\"[0,0,1]\"",
+            "output": "\"[1,0,0]\""
+          }
+        ]
+      },
+      {
+        "question": "Check whether an array is sorted.",
+        "code": "function isSorted(arr) {\n  // Write your solution here\n}\n\nconsole.log(isSorted([1, 2, 3, 4, 5]));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5]",
+            "output": "true"
+          },
+          {
+            "input": "\"[5,4,3,2,1]\"",
+            "output": "false"
+          }
+        ]
+      },
+      {
+        "question": "Rotate an array to the right by k positions.",
+        "code": "function rotateArray(arr, k) {\n  // Write your solution here\n}\n\nconsole.log(rotateArray([1, 2, 3, 4, 5], 2));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5], k=2",
+            "output": "[4,5,1,2,3]"
+          },
+          {
+            "input": "[1,2,3,4,5], k=5",
+            "output": "[1,2,3,4,5]"
+          }
+        ]
+      },
+      {
+        "question": "Find the intersection of two arrays.",
+        "code": "function arrayIntersection(arr1, arr2) {\n  // Write your solution here\n}\n\nconsole.log(arrayIntersection([1, 2, 3], [3, 4, 5]));",
+        "examples": [
+          {
+            "input": "[1,2,3],[3,4,5]",
+            "output": "[3]"
+          },
+          {
+            "input": "\"[1,1,2,2,3,4]\"",
+            "output": "\"[1,2,3]\""
+          }
+        ]
+      },
+      {
+        "question": "Capitalize the first letter of every word in a sentence.",
+        "code": "function capitalizeWords(sentence) {\n  // Write your solution here\n}\n\nconsole.log(capitalizeWords('hello world'));",
+        "examples": [
+          {
+            "input": "\"hello world\"",
+            "output": "\"Hello World\""
+          },
+          {
+            "input": "\"javaScript is fun\"",
+            "output": "\"JavaScript Is Fun\""
+          }
+        ]
+      },
+      {
+        "question": "Check whether brackets are balanced.",
+        "code": "function areBracketsBalanced(str) {\n  // Write your solution here\n}\n\nconsole.log(areBracketsBalanced('([]){}'));",
+        "examples": [
+          {
+            "input": "\"([]){}\"",
+            "output": "true"
+          },
+          {
+            "input": "\"([)]\"",
+            "output": "false"
+          }
+        ]
+      },
+      {
+        "question": "Find the longest word in a sentence.",
+        "code": "function longestWord(sentence) {\n  // Write your solution here\n}\n\nconsole.log(longestWord('The quick brown fox'));",
+        "examples": [
+          {
+            "input": "\"The quick brown fox\"",
+            "output": "\"quick\""
+          },
+          {
+            "input": "\"JavaScript is awesome\"",
+            "output": "\"JavaScript\""
+          }
+        ]
+      },
+      {
+        "question": "Find all pairs in an array with a given sum.",
+        "code": "function findAllPairs(arr, sum) {\n  // Write your solution here\n}\n\nconsole.log(findAllPairs([1, 2, 3, 4, 5], 5));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5], 5",
+            "output": "[[1,4],[2,3]]"
+          },
+          {
+            "input": "\"[0,-1,2,-2,1], 0\"",
+            "output": "\"[0,0],[-1,1],[2,-2]\""
+          }
+        ]
+      },
+      {
+        "question": "Return the second largest number in an array.",
+        "code": "function secondLargest(arr) {\n  // Write your solution here\n}\n\nconsole.log(secondLargest([1, 2, 3, 4, 5]));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5]",
+            "output": "4"
+          },
+          {
+            "input": "\"[5,5,5,5,4]\"",
+            "output": "\"5\""
+          }
+        ]
+      },
+      {
+        "question": "Remove all falsy values from an array.",
+        "code": "function removeFalsyValues(arr) {\n  // Write your solution here\n}\n\nconsole.log(removeFalsyValues([1, 0, 'hello', null, 42, '']));",
+        "examples": [
+          {
+            "input": "[1,0,\"hello\",null,42,\"\"]",
+            "output": "[1,\"hello\",42]"
+          },
+          {
+            "input": "\"[NaN,undefined,null,0,false]\"",
+            "output": "\"[]\""
+          }
+        ]
+      },
+      {
+        "question": "Chunk an array into groups of a specified size.",
+        "code": "function chunkArray(arr, size) {\n  // Write your solution here\n}\n\nconsole.log(chunkArray([1, 2, 3, 4, 5], 2));",
+        "examples": [
+          {
+            "input": "[1,2,3,4,5], 2",
+            "output": "[[1,2],[3,4],[5]]"
+          },
+          {
+            "input": "\"[1,2,3,4,5], 1\"",
+            "output": "\"[[1],[2],[3],[4],[5]]\""
+          }
+        ]
+      },
+      {
+        "question": "Compare two objects for deep equality.",
+        "code": "function deepEqual(obj1, obj2) {\n  // Write your solution here\n}\n\nconsole.log(deepEqual({a:1,b:{c:2}}, {a:1,b:{c:2}}));",
+        "examples": [
+          {
+            "input": "{a:1,b:{c:2}}, {a:1,b:{c:2}}",
+            "output": "true"
+          },
+          {
+            "input": "{a:1,b:{c:2}}, {a:1,b:{c:3}}",
+            "output": "false"
+          }
+        ]
+      },
+      {
+        "question": "Group array objects by a property.",
+        "code": "function groupByProperty(arr, prop) {\n  // Write your solution here\n}\n\nconsole.log(groupByProperty([{id:1,name:'John'},{id:2,name:'Jane'},{id:1,name:'Doe'}], 'id'));",
+        "examples": [
+          {
+            "input": "[{id:1,name:\"John\"},{id:2,name:\"Jane\"},{id:1,name:\"Doe\"}], property=\"id\"",
+            "output": "{\"1\":[{\"id\":1,\"name\":\"John\"},{\"id\":1,\"name\":\"Doe\"}],\"2\":[{\"id\":2,\"name\":\"Jane\"}]}"
+          }
+        ]
+      },
+      {
+        "question": "Return the first non-repeating character in a string.",
+        "code": "function firstUnique(s) { const counts = new Map(); for (const c of s) counts.set(c, (counts.get(c) || 0) + 1); return [...s].find(c => counts.get(c) === 1) ?? null; }",
+        "examples": []
+      },
+      {
+        "question": "Group an array of objects by a given property.",
+        "code": "function groupBy(items, key) { return items.reduce((out, item) => { (out[item[key]] ??= []).push(item); return out; }, {}); }",
+        "examples": []
+      },
+      {
+        "question": "Flatten a nested array one level without using flat().",
+        "code": "function flattenOne(arr) { return arr.reduce((out, item) => out.concat(item), []); }",
+        "examples": []
+      },
+      {
+        "question": "Find the intersection of two arrays without duplicate results.",
+        "code": "function intersection(a, b) { const set = new Set(b); return [...new Set(a)].filter(x => set.has(x)); }",
+        "examples": []
+      },
+      {
+        "question": "Find two numbers in an array that add up to a target.",
+        "code": "function twoSum(nums, target) { const seen = new Map(); for (let i=0;i<nums.length;i++) { const j = seen.get(target-nums[i]); if (j !== undefined) return [j,i]; seen.set(nums[i],i); } return []; }",
+        "examples": []
+      },
+      {
+        "question": "Validate whether brackets are balanced in a string.",
+        "code": "function isBalanced(s) { const stack=[]; const pairs={')':'(',']':'[','}':'{'}; for (const c of s) { if ('([{'.includes(c)) stack.push(c); else if (c in pairs && stack.pop() !== pairs[c]) return false; } return stack.length===0; }",
+        "examples": []
+      },
+      {
+        "question": "Remove duplicate objects from an array using their id property.",
+        "code": "function uniqueById(items) { const seen = new Set(); return items.filter(item => !seen.has(item.id) && seen.add(item.id)); }",
+        "examples": []
+      },
+      {
+        "question": "Find the maximum sum of any contiguous subarray.",
+        "code": "function maxSubarray(nums) { let best=-Infinity, current=0; for (const n of nums) { current=Math.max(n,current+n); best=Math.max(best,current); } return best; }",
+        "examples": []
+      },
+      {
+        "question": "Merge two sorted arrays into one sorted array.",
+        "code": "function mergeSorted(a,b) { let i=0,j=0,out=[]; while(i<a.length && j<b.length) out.push(a[i] <= b[j] ? a[i++] : b[j++]); return out.concat(a.slice(i),b.slice(j)); }",
+        "examples": []
+      },
+      {
+        "question": "Find the frequency of each item in an array.",
+        "code": "function frequency(arr) { return arr.reduce((m,x) => (m.set(x,(m.get(x)||0)+1),m), new Map()); }",
+        "examples": []
+      }
+    ],
+    "Advanced": [
+      {
+        "question": "Merge overlapping intervals.",
+        "code": "function solve(input) {\n  // Write your solution here\n}\n\nconsole.log(solve(input));",
+        "examples": [
+          {
+            "input": "[[1,3],[2,6],[8,10]]",
+            "output": "[[1,6],[8,10]]"
+          },
+          {
+            "input": "[[1,4],[4,5]]",
+            "output": "[[1,5]]"
+          },
+          {
+            "input": "[[1,2],[5,7]]",
+            "output": "[[1,2],[5,7]]"
+          }
+        ]
+      },
+      {
+        "question": "Find the length of the longest substring without repeating characters.",
+        "code": "function solve(input) {\n  // Write your solution here\n}\n\nconsole.log(solve(input));",
+        "examples": [
+          {
+            "input": "\"abcabcbb\"",
+            "output": "3"
+          },
+          {
+            "input": "\"bbbbb\"",
+            "output": "1"
+          },
+          {
+            "input": "\"pwwkew\"",
+            "output": "3"
+          }
+        ]
+      },
+      {
+        "question": "Find the kth largest element in an unsorted array.",
+        "code": "function solve(input) {\n  // Write your solution here\n}\n\nconsole.log(solve(input));",
+        "examples": [
+          {
+            "input": "nums=[3,2,1,5,6,4], k=2",
+            "output": "5"
+          },
+          {
+            "input": "nums=[3,2,3,1,2,4,5,5,6], k=4",
+            "output": "4"
+          },
+          {
+            "input": "nums=[7], k=1",
+            "output": "7"
+          }
+        ]
+      },
+      {
+        "question": "Implement a debounce function in JavaScript.",
+        "code": "function debounce(fn, delay) { let timer; return function(...args) { clearTimeout(timer); timer=setTimeout(() => fn.apply(this,args), delay); }; }",
+        "examples": []
+      },
+      {
+        "question": "Implement a throttle function in JavaScript.",
+        "code": "function throttle(fn, wait) { let last=0; return function(...args) { const now=Date.now(); if(now-last>=wait){ last=now; fn.apply(this,args); } }; }",
+        "examples": []
+      },
+      {
+        "question": "Find the top k most frequent numbers in an array.",
+        "code": "function topK(nums,k) { const counts=new Map(); for(const n of nums) counts.set(n,(counts.get(n)||0)+1); return [...counts].sort((a,b)=>b[1]-a[1]).slice(0,k).map(([n])=>n); }",
+        "examples": []
+      },
+      {
+        "question": "Given a matrix, return its elements in spiral order.",
+        "code": "function spiral(matrix) { const out=[]; let t=0,b=matrix.length-1,l=0,r=(matrix[0]?.length||0)-1; while(t<=b&&l<=r){ for(let j=l;j<=r;j++)out.push(matrix[t][j]);t++; for(let i=t;i<=b;i++)out.push(matrix[i][r]);r--; if(t<=b){for(let j=r;j>=l;j--)out.push(matrix[b][j]);b--;} if(l<=r){for(let i=b;i>=t;i--)out.push(matrix[i][l]);l++;} } return out; }",
+        "examples": []
+      },
+      {
+        "question": "Implement an LRU cache with get and put operations.",
+        "code": "Use a Map to store keys in recency order. On get, delete and reinsert the key; on put, refresh an existing key and evict map.keys().next().value when size exceeds capacity. Both operations are O(1) average.",
+        "examples": []
+      }
+    ]
+  }
+}

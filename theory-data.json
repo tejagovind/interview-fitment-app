@@ -1,0 +1,2172 @@
+{
+  "categories": {
+    "JavaScript": {
+      "Intermediate": [
+        {
+          "question": "Explain closures with a practical example.",
+          "answer": "A closure is a function that retains access to variables from its lexical scope after the outer function has returned. Example: function makeCounter(){ let count=0; return ()=>++count; }. Calling the returned function increments its private count. Closures enable private state, factories and callbacks, but retained references can increase memory use."
+        },
+        {
+          "question": "What is the JavaScript event loop?",
+          "answer": "The JavaScript event loop executes synchronous code on the call stack and coordinates microtasks and tasks. Promise callbacks enter the microtask queue, while timers and browser I/O enter task queues. The loop drains microtasks before selecting the next task."
+        },
+        {
+          "question": "Explain the call stack, task queue and microtask queue.",
+          "answer": "The call stack tracks currently executing function frames. Task queues hold timers and browser events. The microtask queue holds Promise continuations and queueMicrotask callbacks. JavaScript runs stack work first, drains microtasks, then processes the next task."
+        },
+        {
+          "question": "What is the difference between map(), filter() and reduce()?",
+          "answer": "map transforms every element and returns the same-length array; filter returns elements passing a predicate; reduce accumulates all elements into one value. None mutates the source array by itself."
+        },
+        {
+          "question": "Explain how this behaves in regular functions and arrow functions.",
+          "answer": "Regular functions receive this according to call form: method, direct call, constructor or explicit binding. Arrow functions capture this from their lexical scope and cannot be rebound effectively with call, apply or bind."
+        },
+        {
+          "question": "What is prototypal inheritance?",
+          "answer": "JavaScript objects inherit through prototype links. Property lookup checks the object, its prototype, and subsequent prototypes until Object.prototype or null is reached. Classes use the same prototype mechanism with constructor syntax."
+        },
+        {
+          "question": "How do async/await and Promises work?",
+          "answer": "A Promise represents fulfilled or rejected asynchronous work. then, catch and finally handle states. async functions always return Promises; await pauses only the async function and resumes through a microtask while other code continues."
+        },
+        {
+          "question": "Compare Promise.all(), Promise.allSettled() and Promise.race().",
+          "answer": "Promise.all resolves only after every promise fulfills and rejects immediately on the first rejection. allSettled waits for every result and reports each status. race settles with the first promise that fulfills or rejects."
+        },
+        {
+          "question": "What is event delegation and when would you use it?",
+          "answer": "Event delegation attaches one listener to a stable ancestor and inspects event.target. It reduces listener count and supports dynamically added descendants. Use closest() to verify the intended child element."
+        },
+        {
+          "question": "Explain shallow copy versus deep copy.",
+          "answer": "A shallow copy duplicates the top level while sharing nested references. Object spread and Object.assign are shallow. A deep copy duplicates nested objects; structuredClone or a purpose-built copy routine is preferable to JSON cloning for general data."
+        },
+        {
+          "question": "What are debouncing and throttling? Give use cases.",
+          "answer": "Debouncing waits for activity to stop before running the callback, useful for search and resize completion. Throttling limits callback frequency, useful for scroll and mousemove handlers."
+        },
+        {
+          "question": "What is the difference between for...in and for...of?",
+          "answer": "for...in enumerates enumerable object keys and should usually include an own-property check. for...of reads values from iterables such as arrays, strings, Maps and Sets."
+        },
+        {
+          "question": "Explain optional chaining and nullish coalescing.",
+          "answer": "?. safely returns undefined if a property or call target is nullish. ?? supplies a fallback only for null or undefined; || replaces every falsy value, including 0 and ''."
+        },
+        {
+          "question": "What are modules in JavaScript? Explain import and export.",
+          "answer": "ES modules encapsulate code and expose APIs through named or default exports. import obtains those exports. Modules evaluate once, deduplicate dependencies and support static analysis and tree shaking."
+        },
+        {
+          "question": "How would you handle errors in asynchronous JavaScript?",
+          "answer": "Use try/catch with async/await or catch() with Promise chains. Validate and normalize errors, stop loading states with finally, retry only transient failures, and report unexpected failures through a boundary or logger."
+        },
+        {
+          "question": "How do ES modules differ from CommonJS modules in browser applications?",
+          "answer": "ES modules use static import/export syntax, are loaded asynchronously by browsers, and support static analysis and tree shaking. CommonJS uses require/module.exports and was designed around synchronous loading; bundlers can transform it, but its dynamic exports can limit tree shaking."
+        },
+        {
+          "question": "How would you prevent an older fetch response from overwriting newer search results?",
+          "answer": "Create an AbortController for each request and abort the previous one when the query changes, or track a monotonically increasing request id and commit only the latest response. Handle AbortError separately from real failures."
+        },
+        {
+          "question": "When should you use a Map instead of a plain object for keyed data?",
+          "answer": "Map supports keys of any type, preserves insertion order, exposes size and has no inherited property-name collisions. A plain object is convenient for string-keyed records and JSON-shaped data. Choose based on key semantics and serialization needs."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Explain execution contexts, lexical environments and the scope chain.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How does the JavaScript engine optimize frequently executed code?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Explain microtask starvation and how it can affect rendering.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How would you identify and resolve a memory leak in a single-page application?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Explain the prototype chain and property lookup algorithm.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Compare generators, iterators and async iterators.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How do AbortController and AbortSignal help manage asynchronous operations?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Explain race conditions in frontend JavaScript and how to prevent them.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "What are WeakMap and WeakSet, and when are they useful?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How do bundlers use tree shaking and what can prevent it?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Explain task scheduling and rendering opportunities in the browser.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How would you design a cancellable, retryable async operation?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "Explain referential equality and its impact on memoization.",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "What are service workers and how do they affect application lifecycle?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How would you profile and optimize a JavaScript-heavy UI?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How can prototype pollution happen, and how do you reduce the risk when merging objects?",
+          "answer": "Unsafe recursive merges of attacker-controlled keys such as __proto__ can modify object prototypes and affect unrelated lookups. Reject dangerous keys, use Object.create(null) or Map for dictionaries, validate input schemas, and prefer maintained merge utilities."
+        },
+        {
+          "question": "How would you schedule CPU-heavy JavaScript work without blocking user input?",
+          "answer": "Move substantial computation to a Web Worker and communicate through messages or transferable buffers. For smaller work, process bounded chunks and yield between them using scheduler.yield or a task boundary; measure responsiveness and cancellation."
+        },
+        {
+          "question": "What are the risks of dynamically importing a feature, and how would you handle its loading failure?",
+          "answer": "Dynamic import creates a separate asynchronous chunk, so users may see latency and deployments or networks can make the chunk unavailable. Show a loading state, catch import errors with a retry or recovery action, and ensure chunk URLs match the deployed build."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is JavaScript and where does it run?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "What is the difference between let, const and var?",
+          "answer": "var is function-scoped and hoisted, can be redeclared and is undefined before assignment. let is block-scoped and reassigned. const is block-scoped and cannot be reassigned; object properties can still change."
+        },
+        {
+          "question": "What are strings, numbers and booleans?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "How do you declare and call a function?",
+          "answer": "Define the concept clearly, explain the JavaScript execution model, show a small code example, and discuss scope, timing, errors or edge cases."
+        },
+        {
+          "question": "What is the difference between == and ===?",
+          "answer": "== coerces operands before comparison. === compares value and type without coercion and is the safer general choice."
+        },
+        {
+          "question": "How do you check whether a value is an array in JavaScript?",
+          "answer": "Use Array.isArray(value), which reliably identifies arrays across realms. typeof [] returns object, so typeof alone cannot distinguish arrays from other objects."
+        },
+        {
+          "question": "What does undefined mean, and how is it different from null?",
+          "answer": "undefined commonly means a value was not assigned or a property is missing. null is an intentional empty value. Check explicitly when the distinction matters; loose equality considers them equal, strict equality does not."
+        },
+        {
+          "question": "How do you add, remove, or update an item in an array without mutating the original?",
+          "answer": "Use methods such as map to update, filter to remove, and spread or concat to add. These create new arrays, which makes state changes easier to track in UI frameworks."
+        },
+        {
+          "question": "How do you declare a variable that should not be reassigned?",
+          "answer": "Use const, for example const userName = 'Asha'. const prevents reassignment of the binding, though an object or array stored in it can still be mutated."
+        },
+        {
+          "question": "How do you write a function that accepts two numbers and returns their sum?",
+          "answer": "Use function add(a, b) { return a + b; } or const add = (a, b) => a + b. Call it with add(2, 3), which returns 5."
+        },
+        {
+          "question": "What does an array's length property return?",
+          "answer": "It returns the number of elements in the array, for example ['a', 'b'].length is 2. It is not the last valid index."
+        }
+      ]
+    },
+    "Angular": {
+      "Intermediate": [
+        {
+          "question": "Explain Angular component lifecycle hooks and their common use cases.",
+          "answer": "ngOnChanges handles input changes, ngOnInit initializes component state, ngDoCheck provides custom change checks, ngAfterViewInit runs after views initialize and ngOnDestroy cleans resources."
+        },
+        {
+          "question": "What is dependency injection in Angular?",
+          "answer": "Angular dependency injection resolves class dependencies through hierarchical injectors and providers. It supports shared services, test doubles, route/component scope and configured implementations."
+        },
+        {
+          "question": "Explain Observable, Subject and BehaviorSubject.",
+          "answer": "Observable represents a stream of values. Subject is both observer and observable for multicasting. BehaviorSubject adds a current value and immediately emits it to new subscribers."
+        },
+        {
+          "question": "Compare switchMap, mergeMap, concatMap and exhaustMap.",
+          "answer": "switchMap cancels the previous inner stream; mergeMap runs inners concurrently; concatMap queues inners; exhaustMap ignores source values while an inner stream is active."
+        },
+        {
+          "question": "How does Angular change detection work?",
+          "answer": "Angular compares component bindings and updates rendered DOM after events or asynchronous notifications. OnPush and signals limit checks, and immutable or explicitly notified state prevents stale UI."
+        },
+        {
+          "question": "What is OnPush change detection and when should it be used?",
+          "answer": "OnPush checks a component when input identity changes, component events occur, async pipe/signal values update or dirty state is marked. It improves performance for components with stable inputs and observable state."
+        },
+        {
+          "question": "Explain reactive forms versus template-driven forms.",
+          "answer": "Reactive forms define FormControls and validators explicitly in TypeScript and suit dynamic validation and tests. Template-driven forms use directives and [(ngModel)] and suit simple forms."
+        },
+        {
+          "question": "What are route guards and resolvers?",
+          "answer": "Guards decide whether navigation is allowed or redirected. Resolvers load data before activation. Both can be functional or class-based and must enforce server-side authorization independently."
+        },
+        {
+          "question": "How does lazy loading work in Angular routing?",
+          "answer": "Lazy loading loads route components or feature routes only when needed through loadComponent or loadChildren. It reduces initial bundle size but may add navigation time unless preloading is configured."
+        },
+        {
+          "question": "What is the async pipe and why is it useful?",
+          "answer": "The async pipe subscribes to Observable or Promise values, returns the latest emission and unsubscribes on destruction. It reduces lifecycle and subscription boilerplate."
+        },
+        {
+          "question": "How do parent and child components communicate?",
+          "answer": "Parents pass data through @Input and receive typed events through @Output. Shared cross-component state can use services, signals or a store rather than deep event chains."
+        },
+        {
+          "question": "How do HTTP interceptors work?",
+          "answer": "Interceptors wrap HttpClient requests and responses. They can add headers, retry or cancel requests and normalize errors. Token refresh and retry limits must be explicit to avoid loops."
+        },
+        {
+          "question": "What is content projection using ng-content?",
+          "answer": "ng-content inserts parent template content into designated child template slots. Named slots enable separate header, body or footer regions for reusable layouts."
+        },
+        {
+          "question": "How do you handle errors in an RxJS pipeline?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "What are standalone components and how do they differ from NgModules?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How do you pass an input property from a parent Angular template to a child component?",
+          "answer": "Declare an input with input() or @Input() on the child, then bind it in the parent's template, for example <app-user [user]=\"selectedUser\" />. Keep the child focused on rendering and emit user actions upward."
+        },
+        {
+          "question": "What is the purpose of trackBy or track in an Angular @for loop?",
+          "answer": "A tracking expression gives each item a stable identity so Angular can reuse DOM nodes when a collection changes. Track by a stable id rather than the array index when items can be reordered or inserted."
+        },
+        {
+          "question": "How do you create a required field in an Angular reactive form?",
+          "answer": "Build the control with Validators.required in a FormGroup, then display validation feedback after the control is touched or the form is submitted. Keep the error message associated with the input for accessibility."
+        },
+        {
+          "question": "When would you use a shared service instead of @Input and @Output between Angular components?",
+          "answer": "Use @Input/@Output for direct parent-child communication. Use a shared service with Observable or signal state when components are unrelated, deeply nested, or need a reusable shared data source."
+        },
+        {
+          "question": "How do you prevent a memory leak when subscribing to an Observable in a component?",
+          "answer": "Prefer the async pipe or takeUntilDestroyed() for component-scoped subscriptions. If subscribing manually, unsubscribe during destruction or use a lifecycle-bound subscription pattern."
+        },
+        {
+          "question": "What is the difference between switchMap, mergeMap and concatMap in an HTTP search flow?",
+          "answer": "switchMap cancels the previous inner subscription and is ideal for latest-search-wins. mergeMap runs inner work concurrently. concatMap queues inner work and preserves order."
+        },
+        {
+          "question": "How do you send a path parameter and a query parameter using Angular HttpClient?",
+          "answer": "For a path parameter, include it in the URL, such as /users/42. For query parameters, use HttpParams and pass them in the request options: http.get('/users', { params })."
+        },
+        {
+          "question": "How do you implement a route that is accessible only to authenticated users?",
+          "answer": "Create a CanActivate guard that checks the authentication state and returns true or a UrlTree redirecting to login. Register the guard on the protected route; authorization must still be enforced by the backend."
+        },
+        {
+          "question": "What is the difference between FormGroup and FormArray?",
+          "answer": "FormGroup models a fixed set of named controls. FormArray models a dynamic ordered collection of controls, useful for repeatable rows such as phone numbers or addresses."
+        },
+        {
+          "question": "How would you share data between two sibling Angular components?",
+          "answer": "Move the shared state to their common parent and pass it down with inputs and outputs, or use a shared injectable service with signals or RxJS when the relationship is not simple."
+        },
+        {
+          "question": "What does the async pipe do in an Angular template?",
+          "answer": "It subscribes to an Observable or Promise, exposes the latest emitted value, marks the view for checking, and unsubscribes automatically when the view is destroyed."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Explain Angular rendering and change detection in detail, including zoneless approaches.",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you optimize a large Angular application for startup and runtime performance?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "Design a role-based route authorization flow that depends on multiple API checks.",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you prevent memory leaks from long-lived RxJS subscriptions?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "Explain signals, computed values and effects. When would you choose RxJS instead?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you architect a large Angular application with feature boundaries?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "Explain route-level providers and dependency injection hierarchy.",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you implement server-side rendering and hydration?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "What causes ExpressionChangedAfterItHasBeenCheckedError and how do you fix it correctly?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you investigate and reduce unnecessary component re-rendering?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "Explain ControlValueAccessor and how to build a reusable custom form control.",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you design resilient HTTP handling with retry, timeout and cancellation?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How do you approach migration from NgModules to standalone APIs?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "Explain defer blocks and how they can improve perceived performance.",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you test a complex component with async data, routing and child components?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How would you migrate an Angular component to zoneless change detection without introducing stale views?",
+          "answer": "Identify state updates that relied on Zone.js, expose updates through signals, AsyncPipe or explicit change-detection notifications, and test event, timer and promise paths. Roll out incrementally and profile change-detection work."
+        },
+        {
+          "question": "How would you prevent duplicate HTTP requests when several Angular components need the same data?",
+          "answer": "Centralize the request in a service and share the in-flight or cached observable with shareReplay using an explicit invalidation policy. Avoid indefinite stale caches, handle errors so future subscribers can retry, and scope data appropriately."
+        },
+        {
+          "question": "How should an Angular application handle an API request that must stop when its route is left?",
+          "answer": "Use the router's lifecycle with an Observable pipeline and switchMap or takeUntilDestroyed so navigation tears down the subscription. HttpClient aborts the underlying request on unsubscribe; ensure side effects and loading state are also cleaned up."
+        },
+        {
+          "question": "A component makes the same HTTP request multiple times because several consumers subscribe. How would you prevent duplicate requests?",
+          "answer": "Share the source Observable with shareReplay using an intentional cache lifetime, or centralize the request in a service. Consider invalidation, error caching, ref-count behavior and whether each consumer needs fresh data."
+        },
+        {
+          "question": "How would you debug an Angular component that is not updating after an asynchronous state change?",
+          "answer": "Check whether the state mutation is visible to the active change-detection strategy, inspect zone boundaries and signal usage, and verify immutable updates. Use Angular DevTools and targeted markForCheck/detectChanges only when appropriate."
+        },
+        {
+          "question": "How would you design a reusable Angular data table that supports server-side sorting, filtering and pagination?",
+          "answer": "Define typed inputs for columns and query state, emit user intent through outputs, and keep API orchestration in a service or container component. Handle loading, empty and error states, preserve query parameters, and use stable row tracking."
+        },
+        {
+          "question": "How would you migrate a large Angular application from NgModules to standalone components safely?",
+          "answer": "Migrate incrementally: convert leaf components and route areas first, use standalone imports, update bootstrap and route configuration, and retain compatibility where needed. Run tests and production builds after each bounded change."
+        },
+        {
+          "question": "How do you prevent stale API responses from overwriting newer search results in Angular?",
+          "answer": "Use switchMap from the search input stream so a newer query unsubscribes from the previous request. Add debounceTime and distinctUntilChanged where suitable, and handle errors inside the inner stream."
+        },
+        {
+          "question": "When should you use an Angular resolver instead of loading data in ngOnInit?",
+          "answer": "Use a resolver when route activation should wait for essential data or the route needs resolved data before rendering. Load in the component when progressive rendering, optional data or component-specific refresh behavior is preferable."
+        },
+        {
+          "question": "How would you test an Angular component that depends on a service returning an Observable?",
+          "answer": "Provide a mock service in TestBed, control its Observable with of, throwError or a Subject, trigger the component behavior, then assert rendered output and service calls. Cover loading, success and failure."
+        },
+        {
+          "question": "How would you investigate a slow initial load in a production Angular application?",
+          "answer": "Measure bundle sizes and runtime with browser performance tools and Angular build stats. Check lazy route boundaries, large dependencies, image/font loading and unnecessary startup requests; apply budgets and verify improvements with production builds."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is Angular and what problem does it solve?",
+          "answer": "Angular is a TypeScript application framework for building structured single-page applications. It provides components, templates, dependency injection, routing, forms, RxJS integration and a CLI/build toolchain."
+        },
+        {
+          "question": "What is an Angular component?",
+          "answer": "A component is a reusable UI building block with a TypeScript class, HTML template and optional styles. Metadata supplied by @Component declares selectors, inputs, outputs and templates."
+        },
+        {
+          "question": "What is interpolation in an Angular template?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "What are @Input and @Output used for?",
+          "answer": "@Input passes data from parent to child. @Output emits typed events from child to parent using EventEmitter or an output function in newer Angular APIs."
+        },
+        {
+          "question": "What is Angular CLI?",
+          "answer": "Explain the Angular lifecycle, dependency injection or reactive behavior, show a component or RxJS example, and discuss change detection and subscription cleanup."
+        },
+        {
+          "question": "How do you bind a component property to an HTML element in an Angular template?",
+          "answer": "Use interpolation such as {{ title }} for text, or property binding such as [disabled]=\"isSaving\" for DOM properties. Angular escapes interpolated text; avoid bypassing sanitization for untrusted values."
+        },
+        {
+          "question": "How do you respond to a button click in an Angular template?",
+          "answer": "Use event binding, for example <button (click)=\"save()\">Save</button>. Put the action in the component and provide clear disabled/loading feedback while it runs."
+        },
+        {
+          "question": "How do you display a list of items with Angular's @for syntax?",
+          "answer": "Use @for (item of items; track item.id) { ... } to render each item and provide a stable identity. Use @empty for a clear empty-state message when the collection has no entries."
+        },
+        {
+          "question": "In an Angular project, what is the purpose of app.component.ts?",
+          "answer": "It contains the root component class. Angular bootstraps the root component, which acts as the top-level view and hosts other components through its template."
+        },
+        {
+          "question": "How do you display a component property in an Angular template?",
+          "answer": "Use interpolation: {{ userName }}. Angular evaluates the expression and renders its value as text in the template."
+        },
+        {
+          "question": "What is the difference between interpolation and property binding?",
+          "answer": "Interpolation uses {{ expression }} to display a value as text. Property binding uses [property]=\"expression\" to set a DOM or component property, for example [disabled]=\"isSaving\"."
+        },
+        {
+          "question": "How do you handle a button click in an Angular component?",
+          "answer": "Use event binding: <button (click)=\"save()\">Save</button>. Angular calls the component's save method when the user clicks the button."
+        },
+        {
+          "question": "How do you pass data from a parent component to a child component?",
+          "answer": "Declare an input on the child, for example @Input() title = ''. The parent binds a value with <app-child [title]=\"pageTitle\"></app-child>. Modern Angular also supports input()."
+        },
+        {
+          "question": "What is *ngFor used for, and how do you track items?",
+          "answer": "It renders a template for each item in a collection. Use trackBy with *ngFor, or track in the modern @for block, so Angular can reuse DOM nodes when the collection changes."
+        },
+        {
+          "question": "How do you show or hide an element based on a Boolean value?",
+          "answer": "Use *ngIf=\"isVisible\" or the modern @if (isVisible) { ... } block. The condition controls whether the element is created in the view."
+        },
+        {
+          "question": "What is the purpose of Angular CLI?",
+          "answer": "Angular CLI creates projects and components, runs the development server, executes tests and builds production bundles using commands such as ng new, ng generate component, ng serve and ng build."
+        }
+      ]
+    },
+    "TypeScript": {
+      "Intermediate": [
+        {
+          "question": "Explain interface versus type alias.",
+          "answer": "Interfaces describe object contracts and support declaration merging. Type aliases can describe objects plus unions, tuples and mapped types. Interfaces suit public object shapes; aliases suit composed types."
+        },
+        {
+          "question": "What are union and intersection types?",
+          "answer": "Union A | B accepts one of several types. Intersection A & B combines requirements. Unions need narrowing to access variant fields; intersections merge compatible properties or functions."
+        },
+        {
+          "question": "What are generics and where have you used them?",
+          "answer": "Generics parameterize types while preserving relationships. Example: function identity<T>(value:T):T{return value}. They are useful for collections, API clients and reusable components."
+        },
+        {
+          "question": "Explain type narrowing and type guards.",
+          "answer": "Narrowing reduces a broad type through typeof, in, instanceof or discriminant checks. Custom predicates use value is Type. never can verify exhaustive unions."
+        },
+        {
+          "question": "What is the difference between any, unknown and never?",
+          "answer": "any disables type checking; unknown requires validation/narrowing before use; never represents impossible values and is useful in exhaustive checks and non-returning functions."
+        },
+        {
+          "question": "Explain keyof and typeof.",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "What are optional and readonly properties?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do you type an API response safely?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do you narrow a union type using the in operator?",
+          "answer": "Use an in check to test whether a property exists, then access properties specific to that branch. This is useful when union members have distinct object shapes."
+        },
+        {
+          "question": "What is a generic function, and when is it useful?",
+          "answer": "A generic function preserves a relationship between input and output types, for example function identity<T>(value: T): T. It avoids losing type information to any."
+        },
+        {
+          "question": "What does Partial<T> do?",
+          "answer": "Partial<T> creates a type with all properties of T optional. It is useful for patch/update inputs, but validate runtime data separately."
+        },
+        {
+          "question": "How do you type an array of user objects?",
+          "answer": "Use User[] or Array<User>, where User is an interface or type describing each object. Both forms express the same array element type."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Explain conditional types and infer with an example.",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do mapped types work?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "Explain Partial, Pick, Omit, Record and ReturnType.",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How would you design a reusable generic repository or API client type?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "What is structural typing and how can it create surprising compatibility?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do variance and function parameter types affect assignability?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How would you type a discriminated union for application state?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do declaration merging and module augmentation work?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How would you type a function that accepts only keys of a given object?",
+          "answer": "Use a generic constrained by keyof: function get<T, K extends keyof T>(obj: T, key: K): T[K]. This preserves the relationship between the key and returned property type."
+        },
+        {
+          "question": "What is a discriminated union and how does it help exhaustive checking?",
+          "answer": "Give each union member a shared literal property such as kind. Switch on that property to narrow each case, then use never in the default branch to detect unhandled variants."
+        },
+        {
+          "question": "When would you use never in TypeScript?",
+          "answer": "never represents values that cannot occur, such as a function that always throws or an impossible branch. It is useful for exhaustive checks and impossible states."
+        },
+        {
+          "question": "What is the difference between type assertion and runtime validation?",
+          "answer": "A type assertion tells the compiler to trust the developer and performs no runtime check. Runtime validation inspects actual data and rejects values that do not match the expected shape."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is TypeScript?",
+          "answer": "TypeScript is JavaScript with static types and development tooling. It compiles/transpiles to JavaScript and checks interfaces, unions, generics and narrowing before runtime."
+        },
+        {
+          "question": "How do you declare a variable with a type?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "What are string, number and boolean types?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "What is the difference between any and unknown?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do you define an interface?",
+          "answer": "Explain the type relationship and assignability, show a typed example, and discuss narrowing, inference and runtime validation."
+        },
+        {
+          "question": "How do you declare a variable that can contain either a string or a number?",
+          "answer": "Use a union type: let id: string | number. Before using type-specific methods, narrow the value with typeof or another type guard."
+        },
+        {
+          "question": "What is the purpose of an interface in TypeScript?",
+          "answer": "An interface describes the shape an object must have, such as interface User { id: number; name: string }. TypeScript checks assignments against that contract."
+        },
+        {
+          "question": "What does the optional property marker ? mean?",
+          "answer": "A property such as email?: string may be absent. Code must account for undefined before using it as a definite string."
+        }
+      ]
+    },
+    "Node.js": {
+      "Intermediate": [
+        {
+          "question": "Explain the Node.js event loop.",
+          "answer": "Node.js executes JavaScript on a single event-loop thread and delegates or queues I/O work. Microtasks run between callback phases, and CPU-heavy work should move to worker threads or child processes."
+        },
+        {
+          "question": "How does Node.js handle concurrent I/O?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "What are streams and buffers?",
+          "answer": "Buffers are chunks of binary data. Streams process readable or writable data incrementally and require backpressure handling to avoid unbounded memory use."
+        },
+        {
+          "question": "Compare callbacks, Promises and async/await.",
+          "answer": "Callbacks are continuation functions, Promises represent future fulfillment/rejection and can chain, and async/await provides readable control flow over Promises with try/catch."
+        },
+        {
+          "question": "How do you handle errors in Express or Node services?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "What is the difference between process.nextTick and setImmediate?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How do environment variables and configuration work?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you structure a Node.js application?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How do you handle a rejected Promise in an async Express route?",
+          "answer": "Use try/catch around awaited work and pass the error to the application's error middleware, or use a wrapper compatible with the Express version. Return a consistent error response."
+        },
+        {
+          "question": "What is the difference between readFile and readFileSync in Node.js?",
+          "answer": "readFile is asynchronous and does not block the event loop while I/O completes. readFileSync blocks the event loop until the operation finishes and is generally unsuitable in request paths."
+        },
+        {
+          "question": "How do you create a simple HTTP server using Node.js?",
+          "answer": "Import the http module, call createServer with a request handler, and listen on a port. In most application projects, Express or another framework provides routing and middleware."
+        },
+        {
+          "question": "Why should CPU-heavy work not run directly in an API request handler?",
+          "answer": "CPU-heavy synchronous work blocks the event loop and delays other requests. Use worker threads, a job queue or a separate service depending on workload and latency needs."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Compare worker threads, child processes and the cluster module.",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you diagnose event-loop blocking?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "Explain backpressure in Node.js streams.",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you implement graceful shutdown?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How do you handle unhandled rejections and uncaught exceptions?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you profile memory usage and CPU in production?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "Design a resilient background job processing flow.",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you secure secrets and configuration across environments?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How would you gracefully shut down a Node.js API during deployment?",
+          "answer": "Stop accepting new connections, mark the instance unready, allow in-flight requests to finish within a deadline, close database and message-broker clients, then exit. Handle termination signals and enforce a timeout."
+        },
+        {
+          "question": "How would you investigate increasing memory usage in a long-running Node.js service?",
+          "answer": "Monitor heap and RSS, compare heap snapshots, inspect retaining paths and listener/timer growth, and reproduce under load. Check caches and closures for unbounded retention."
+        },
+        {
+          "question": "What is backpressure in Node.js streams?",
+          "answer": "Backpressure prevents a fast readable source from overwhelming a slower writable destination. Respect write() returning false and wait for drain, or use pipeline() to coordinate flow and errors."
+        },
+        {
+          "question": "When would you use a worker thread instead of a child process?",
+          "answer": "Worker threads are useful for CPU-intensive JavaScript with shared-memory options and lower process overhead. Child processes provide stronger isolation and separate address spaces, and can run other executables."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is Node.js?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "What is npm?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "What is package.json?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "What is synchronous versus asynchronous code?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How do you read an environment variable?",
+          "answer": "Describe the Node.js execution or request flow, show a practical implementation pattern, and discuss asynchronous handling, errors and scalability."
+        },
+        {
+          "question": "How do you read an environment variable in Node.js?",
+          "answer": "Read process.env, for example const port = process.env.PORT. Environment values are strings or undefined, so validate and convert them before use."
+        },
+        {
+          "question": "What is npm used for in a Node.js project?",
+          "answer": "npm installs and manages packages, runs scripts defined in package.json, and records dependency versions in package-lock.json."
+        },
+        {
+          "question": "How do you import a built-in Node.js module using CommonJS?",
+          "answer": "Use require(), for example const fs = require('node:fs'). In an ES module project, use import syntax instead."
+        },
+        {
+          "question": "What is the purpose of package.json?",
+          "answer": "It stores project metadata, scripts, dependencies and configuration such as module type. npm uses it to install packages and run project commands."
+        }
+      ]
+    },
+    "Express & REST APIs": {
+      "Intermediate": [
+        {
+          "question": "What is Express middleware and how does middleware order matter?",
+          "answer": "Express middleware receives request, response and next. Middleware runs in registration order and can validate, authenticate, modify the response or pass control forward."
+        },
+        {
+          "question": "Explain GET, POST, PUT, PATCH and DELETE.",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you structure routes, controllers and services?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you implement centralized error handling?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "Authentication versus authorization: explain the difference.",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you validate and sanitize request payloads?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you implement pagination, filtering and sorting?",
+          "answer": "Use validated query parameters such as page, limit, filter fields and sort. Return total count or cursor metadata and apply safe allowlists before database querying."
+        },
+        {
+          "question": "What are CORS and preflight requests?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you create centralized error handling middleware in Express?",
+          "answer": "Add middleware with the four parameters (err, req, res, next) after routes. Log safe diagnostic details and return a consistent status and response body without leaking stack traces."
+        },
+        {
+          "question": "What is the difference between PUT and PATCH?",
+          "answer": "PUT generally replaces the resource representation, while PATCH applies a partial modification. Define and document the API's exact semantics and validation behavior."
+        },
+        {
+          "question": "How should an API respond when a requested resource does not exist?",
+          "answer": "Return 404 Not Found when the resource cannot be found. Do not return 200 with a misleading empty object unless that is explicitly the endpoint contract."
+        },
+        {
+          "question": "Why should pagination be supported by list endpoints?",
+          "answer": "Pagination limits response size and database work, improves latency and avoids sending unbounded collections. Define page/limit or cursor parameters and return continuation metadata."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Design JWT access and refresh token handling securely.",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you implement rate limiting and abuse protection?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you make a POST endpoint idempotent?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you version a REST API without breaking clients?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you design consistent API error responses?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "Explain caching strategies and HTTP cache headers.",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you trace a request across multiple services?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you protect an API against injection and broken access control?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How would you make a payment or order-creation endpoint safe against duplicate client retries?",
+          "answer": "Use an idempotency key scoped to the client and operation, persist the request/result atomically, and return the original result for repeats. Define expiry and conflict behavior."
+        },
+        {
+          "question": "How would you version a REST API without breaking existing clients?",
+          "answer": "Introduce a documented versioning strategy, maintain compatibility for existing consumers, publish deprecation timelines and usage metrics, and test contract compatibility before removing old behavior."
+        },
+        {
+          "question": "How would you protect an Express API against brute-force login attempts?",
+          "answer": "Apply rate limits by appropriate identity and network signals, progressive delays or lockout safeguards, generic failure messages, monitoring and MFA where available. Avoid exposing whether an account exists."
+        },
+        {
+          "question": "What is CORS, and where should it be configured?",
+          "answer": "CORS is a browser-enforced policy controlling cross-origin script access to responses. Configure allowed origins, methods and headers on the server; it is not authentication or a general firewall."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is Express.js?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "What is an API?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "What is a REST API?",
+          "answer": "A REST-style API exposes resources through URLs and HTTP methods. Responses communicate status and representations through status codes and content types."
+        },
+        {
+          "question": "What are HTTP status codes?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "What is Express middleware?",
+          "answer": "Define the HTTP/API concept, show the request-response flow and implementation pattern, and discuss validation, status codes and security."
+        },
+        {
+          "question": "How do you define a GET route in Express?",
+          "answer": "Use app.get('/users', (req, res) => { res.json(users); }). The handler receives the request and response objects and sends a response."
+        },
+        {
+          "question": "How do you read a route parameter in Express?",
+          "answer": "For a route such as /users/:id, read req.params.id inside the handler. Validate the value before using it in a database query."
+        },
+        {
+          "question": "What is the difference between HTTP 200 and HTTP 201?",
+          "answer": "200 OK means the request succeeded. 201 Created means the request succeeded and created a resource; the response may include its Location."
+        },
+        {
+          "question": "Why should an API validate request body data?",
+          "answer": "Client input is untrusted. Validate required fields, types, ranges and formats before business logic or persistence, and return a clear 4xx response for invalid input."
+        }
+      ]
+    },
+    "MongoDB": {
+      "Intermediate": [
+        {
+          "question": "Explain collections and documents.",
+          "answer": "Collections store BSON documents. Documents are JSON-like records with fields and _id values. Collections are schema-flexible containers rather than fixed SQL-style tables."
+        },
+        {
+          "question": "How do indexes improve query performance?",
+          "answer": "Indexes maintain ordered key structures that reduce collection scans and sorting. They increase storage/write cost, so index creation should follow measured query patterns and explain plans."
+        },
+        {
+          "question": "What is the aggregation pipeline?",
+          "answer": "Aggregation pipelines pass documents through ordered stages such as match, group, project, sort and lookup. Match early and validate memory and index behavior for large results."
+        },
+        {
+          "question": "Compare embedding and referencing documents.",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do you update nested fields in MongoDB?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "What is the difference between findOne and find?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do you implement pagination in MongoDB?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do you update the status field of one order document?",
+          "answer": "Use updateOne with a filter and $set, for example updateOne({ _id: id }, { $set: { status: 'shipped' } }). Check matchedCount and modifiedCount."
+        },
+        {
+          "question": "What is a compound index in MongoDB?",
+          "answer": "A compound index contains multiple fields. Field order matters and should reflect query filters and sort patterns; verify its benefit with explain rather than adding indexes blindly."
+        },
+        {
+          "question": "How do you return only name and email fields from a MongoDB query?",
+          "answer": "Use a projection, for example find({}, { projection: { name: 1, email: 1 } }). MongoDB includes _id by default unless it is explicitly excluded."
+        },
+        {
+          "question": "What is the purpose of the $in operator?",
+          "answer": "It matches documents where a field's value equals any value in a supplied array, such as { status: { $in: ['open', 'pending'] } }."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you investigate a slow query using explain plans?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "Explain compound, multikey and partial indexes.",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "What are replica sets and sharding?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do transactions work in MongoDB?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How would you model data for high-volume reads and writes?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do you prevent unbounded array growth in documents?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "Explain read concern, write concern and read preference.",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How would you model orders and order items in MongoDB?",
+          "answer": "Embed order items when they are bounded and usually read with the order, preserving a consistent order snapshot. Reference separately when items are large, shared or independently updated; choose based on access patterns."
+        },
+        {
+          "question": "What problem do MongoDB transactions solve?",
+          "answer": "Transactions allow multiple operations to commit or abort as one unit across supported deployment configurations. Use them when a business invariant spans documents, while considering their cost and schema alternatives."
+        },
+        {
+          "question": "How would you paginate a collection containing millions of documents?",
+          "answer": "Prefer range/keyset pagination using an indexed, stable sort key and a continuation value. Large skip/limit offsets become increasingly expensive; ensure deterministic ordering."
+        },
+        {
+          "question": "What is the difference between $set and $push in an update?",
+          "answer": "$set assigns or replaces a field value. $push appends a value to an array field, optionally with modifiers such as $each or $slice."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is MongoDB?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "What is a collection?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "What is a document?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How is a MongoDB collection different from a SQL table?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "What is the _id field?",
+          "answer": "Explain the document or query behavior, show a practical model/query pattern, and discuss indexing, consistency and scaling."
+        },
+        {
+          "question": "How do you find all documents in a MongoDB collection using the Node.js driver?",
+          "answer": "Use collection.find({}).toArray() with await inside an async function. Add a filter and projection when you need only specific documents or fields."
+        },
+        {
+          "question": "What is the _id field in a MongoDB document?",
+          "answer": "It is the unique identifier field for a document. MongoDB creates an ObjectId by default when an insert does not provide an _id."
+        },
+        {
+          "question": "How do you insert one document into a MongoDB collection?",
+          "answer": "Call await collection.insertOne({ name: 'Asha' }). The result includes the insertedId; validate the input before inserting."
+        },
+        {
+          "question": "What is the purpose of a MongoDB database versus a collection?",
+          "answer": "A database groups collections. A collection groups related BSON documents, such as users or orders, within that database."
+        }
+      ]
+    },
+    "HTML & CSS": {
+      "Intermediate": [
+        {
+          "question": "Explain semantic HTML and why it matters.",
+          "answer": "Semantic elements communicate structure to browsers, search engines and assistive technology. main, article, section, nav, table and label improve navigation and maintainability."
+        },
+        {
+          "question": "Explain the CSS box model.",
+          "answer": "Every element is content plus padding, border and margin. box-sizing: border-box includes content, padding and border in the declared width."
+        },
+        {
+          "question": "Compare Flexbox and CSS Grid.",
+          "answer": "Flexbox is one-dimensional and suits rows or columns. Grid is two-dimensional and suits page/component regions with named tracks or areas."
+        },
+        {
+          "question": "Explain specificity, inheritance and the cascade.",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How do media queries support responsive design?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "What are ARIA attributes and when should they be used?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How do you make a form accessible?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How does CSS specificity decide which declaration wins?",
+          "answer": "Specificity compares selector weights after origin and importance. If specificity ties, later source order wins; avoid escalating specificity unnecessarily."
+        },
+        {
+          "question": "What is the difference between display: none and visibility: hidden?",
+          "answer": "display:none removes the element from layout and accessibility exposure in typical cases. visibility:hidden keeps its layout space but hides it; choose based on intended behavior."
+        },
+        {
+          "question": "How do you center a child horizontally and vertically using Flexbox?",
+          "answer": "Set the parent to display:flex; justify-content:center; align-items:center. Ensure the parent has a defined height or available space for vertical centering."
+        },
+        {
+          "question": "What is the difference between rem and em units?",
+          "answer": "rem is relative to the root element's font size. em is relative to the computed font size of the element or, for some properties, its parent context."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Explain stacking contexts and difficult z-index bugs.",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How would you diagnose layout shift and improve Core Web Vitals?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "Explain CSS containment and its performance implications.",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How would you build an accessible keyboard-navigable modal?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "Compare container queries with media queries.",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How do you structure scalable CSS for a large application?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "How would you investigate a layout shift that happens after a page loads?",
+          "answer": "Use Performance tools and layout-shift diagnostics to identify late-loading images, fonts, embeds or injected content. Reserve dimensions, preload critical assets where appropriate and avoid inserting content above existing content."
+        },
+        {
+          "question": "What is the purpose of CSS containment?",
+          "answer": "Containment lets the browser limit layout, style or paint work to a subtree. Apply it selectively after testing because it can change containing-block and stacking behavior."
+        },
+        {
+          "question": "How would you build an accessible responsive navigation menu?",
+          "answer": "Use semantic nav and button elements, expose expanded state with aria-expanded, support keyboard operation and focus management, and adapt layout without hiding essential navigation at zoom or narrow widths."
+        },
+        {
+          "question": "How do container queries differ from media queries?",
+          "answer": "Media queries respond to viewport or device characteristics. Container queries let a component adapt to the size of its containing element, supporting reusable layouts in different contexts."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is semantic HTML?",
+          "answer": "Semantic HTML uses elements that describe the meaning and structure of content, improving accessibility and maintainability."
+        },
+        {
+          "question": "What is the difference between id and class?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "What is the CSS box model?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "What is the difference between margin and padding?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "What are block and inline elements?",
+          "answer": "Explain browser layout or markup behavior, show a practical example, and discuss responsive, accessibility and maintainability requirements."
+        },
+        {
+          "question": "What is the purpose of the alt attribute on an img element?",
+          "answer": "It provides a text alternative for an image when it cannot be seen or loaded. Use meaningful text for informative images and an empty alt for purely decorative images."
+        },
+        {
+          "question": "How do you connect an external CSS file to an HTML page?",
+          "answer": "Add a link element in the head: <link rel=\"stylesheet\" href=\"styles.css\">. The browser downloads and applies the stylesheet."
+        },
+        {
+          "question": "How do you make an image fit within its container without distortion?",
+          "answer": "Set max-width: 100%; height: auto; for proportional scaling. For a fixed image box, use object-fit: contain or cover depending on whether empty space or cropping is acceptable."
+        }
+      ]
+    },
+    "Testing": {
+      "Intermediate": [
+        {
+          "question": "Compare unit, integration and end-to-end testing.",
+          "answer": "Unit tests isolate functions/components. Integration tests verify interactions. End-to-end tests exercise complete browser/user flows. Most suites combine fast unit/integration tests with focused critical-path end-to-end tests."
+        },
+        {
+          "question": "What is the difference between mocks, stubs and spies?",
+          "answer": "Mocks verify interactions and behavior. Stubs return predetermined values. Spies record real or wrapped calls. Use the smallest substitute that preserves meaningful behavior."
+        },
+        {
+          "question": "How do you mock an HTTP service in Angular tests?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How do you test asynchronous code in Jest?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "What should a component unit test verify?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How do you test error and loading states?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How do you test that a button click calls a callback in a component test?",
+          "answer": "Render the component, locate the button by accessible role and name, simulate a user click with the testing library, and assert the callback or resulting UI behavior."
+        },
+        {
+          "question": "Why should tests prefer accessible queries such as getByRole?",
+          "answer": "They locate elements the way users and assistive technology perceive them, making tests more resilient and encouraging accessible markup."
+        },
+        {
+          "question": "What is test isolation, and why does it matter?",
+          "answer": "Each test should control its own setup and dependencies so order does not affect results. Reset mocks, timers and shared state to avoid flaky tests."
+        },
+        {
+          "question": "How do you test an API failure in a frontend component?",
+          "answer": "Mock the request to reject or return an error, render and trigger the flow, then assert that a useful error state appears and loading indicators are cleared."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Design a testing strategy for a complex Angular feature.",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How do you avoid brittle tests while preserving meaningful coverage?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How would you test RxJS streams and time-dependent behavior?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How do you isolate flaky end-to-end tests?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "What are mutation testing and contract testing?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How would you test authorization boundaries and negative cases?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "How would you reduce flaky end-to-end tests in CI?",
+          "answer": "Replace fixed sleeps with condition-based waits, isolate test data, control external dependencies, use stable accessible selectors and capture traces. Track flake rate and fix root causes rather than retrying indefinitely."
+        },
+        {
+          "question": "How would you test a feature that depends on time and timers?",
+          "answer": "Use fake timers and a fixed clock, advance time explicitly, and restore real timers after each test. Assert observable behavior rather than implementation details."
+        },
+        {
+          "question": "How do you decide what belongs in unit tests versus end-to-end tests?",
+          "answer": "Unit-test deterministic logic and component behavior quickly. Use end-to-end tests for a small number of critical user journeys and integration boundaries; avoid duplicating every unit case at the UI level."
+        },
+        {
+          "question": "What is contract testing between a frontend and backend?",
+          "answer": "Contract tests verify that provider responses and consumer expectations agree on schemas and behavior. They catch breaking API changes without requiring every test to run a full end-to-end environment."
+        }
+      ],
+      "Beginner": [
+        {
+          "question": "What is software testing?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "What is a unit test?",
+          "answer": "A unit test verifies a small isolated unit of behavior with controlled dependencies. Arrange-act-assert structure and observable behavior make it reliable."
+        },
+        {
+          "question": "What is the difference between a bug and a failure?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "What is Jest?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "Why do we write test cases?",
+          "answer": "Explain the test level and isolation strategy, show arrange-act-assert structure, and cover success, loading, error and negative cases."
+        },
+        {
+          "question": "What should a unit test verify?",
+          "answer": "A unit test checks one small unit of behavior in isolation, such as a function's output for valid and invalid inputs. It should be deterministic and fast."
+        },
+        {
+          "question": "What is an assertion in a test?",
+          "answer": "An assertion compares the actual result with an expected condition, such as expect(sum(2, 3)).toBe(5). A failed assertion makes the test fail."
+        },
+        {
+          "question": "Why should tests include edge cases?",
+          "answer": "Edge cases reveal failures around empty values, boundaries, missing data and unusual input. They complement normal success-path tests."
+        },
+        {
+          "question": "What is a mock in unit testing?",
+          "answer": "A mock replaces a dependency with a controlled test double so a test can isolate behavior and verify interactions without calling the real service."
+        }
+      ]
+    },
+    "Git": {
+      "Beginner": [
+        {
+          "question": "What is Git?",
+          "answer": "Git is distributed version control that stores project snapshots as commits. Repositories support branches, merging, history comparison, collaboration and rollback or recovery."
+        },
+        {
+          "question": "What is a repository?",
+          "answer": "A repository contains a working tree, index/staging state and complete Git metadata/history. Remote repositories share commits and branches between collaborators."
+        },
+        {
+          "question": "What is a commit?",
+          "answer": "A commit is an immutable snapshot of staged changes with author, timestamp and parent metadata. Good commits are small, testable and described clearly."
+        },
+        {
+          "question": "What is a branch?",
+          "answer": "A branch is a movable pointer to a commit. It isolates work and can be merged or rebased according to team policy."
+        },
+        {
+          "question": "Which command shows the current branch and working-tree changes?",
+          "answer": "Run git status. It reports the current branch and whether files are modified, staged or untracked."
+        },
+        {
+          "question": "How do you create and switch to a new Git branch?",
+          "answer": "Run git switch -c feature/name. This creates the branch and switches to it."
+        },
+        {
+          "question": "How do you stage one changed file for a commit?",
+          "answer": "Run git add path/to/file, then check git status and commit with a meaningful message."
+        },
+        {
+          "question": "How do you view the recent commit history?",
+          "answer": "Run git log. Use git log --oneline for a compact list of commit hashes and messages."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "Compare git merge and git rebase.",
+          "answer": "Merge preserves branch history and can create merge commits. Rebase replays commits onto another tip to create linear history. Do not rebase shared unpublished-policy branches without team coordination."
+        },
+        {
+          "question": "How do you resolve merge conflicts safely?",
+          "answer": "Describe the exact Git state transition or workflow, verify it through status/diff/log, and explain safe recovery and rollback choices."
+        },
+        {
+          "question": "What is the difference between reset, revert and restore?",
+          "answer": "Describe the exact Git state transition or workflow, verify it through status/diff/log, and explain safe recovery and rollback choices."
+        },
+        {
+          "question": "How do you resolve a merge conflict in a source file?",
+          "answer": "Open the conflicted file, review both changes and the intended final behavior, remove conflict markers, run tests, then stage the resolved file and complete the merge or rebase."
+        },
+        {
+          "question": "What does git stash do?",
+          "answer": "It temporarily saves uncommitted changes so the working tree can be cleaned. Use git stash push with a message, then git stash pop or apply when ready."
+        },
+        {
+          "question": "How do you undo a commit that has already been pushed to a shared branch?",
+          "answer": "Use git revert to create a new commit that reverses the change. Avoid rewriting shared history with reset/force-push unless the team explicitly coordinates it."
+        },
+        {
+          "question": "What is the difference between git fetch and git pull?",
+          "answer": "fetch downloads remote refs without integrating them into the current branch. pull fetches and then integrates, typically by merge or rebase depending on configuration."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you manage a production hotfix while feature work continues?",
+          "answer": "Describe the exact Git state transition or workflow, verify it through status/diff/log, and explain safe recovery and rollback choices."
+        },
+        {
+          "question": "How do you recover from an incorrectly rewritten shared branch?",
+          "answer": "Describe the exact Git state transition or workflow, verify it through status/diff/log, and explain safe recovery and rollback choices."
+        },
+        {
+          "question": "How would you recover a commit that was removed by an accidental reset?",
+          "answer": "Use git reflog to locate the previous HEAD or commit, then create a branch or reset to the recovered hash. Verify the working tree before pushing anything."
+        },
+        {
+          "question": "How would you keep a feature branch current while minimizing merge conflicts?",
+          "answer": "Fetch regularly, integrate the target branch at agreed intervals, keep commits focused and coordinate shared files. Rebase only unpublished work when team policy allows it."
+        },
+        {
+          "question": "What is the risk of force-pushing to a shared branch?",
+          "answer": "It rewrites remote history and can discard or orphan teammates' commits. Prefer revert for shared changes; if rewriting is approved, use --force-with-lease and coordinate."
+        },
+        {
+          "question": "How do you use git bisect to find the commit that introduced a bug?",
+          "answer": "Mark a known good and bad commit, then test the midpoint revisions as Git narrows the range. Automate with a reliable test script when possible."
+        }
+      ]
+    },
+    "Jira": {
+      "Beginner": [
+        {
+          "question": "What is Jira used for?",
+          "answer": "Jira plans and tracks stories, tasks, bugs and epics. Teams use statuses, assignees, priority, estimates and sprint fields to coordinate delivery and trace work."
+        },
+        {
+          "question": "What is the difference between a Jira bug and a user story?",
+          "answer": "A bug records unexpected behavior that needs correction. A user story describes a user need or capability, usually with acceptance criteria."
+        },
+        {
+          "question": "What information should a well-written Jira bug include?",
+          "answer": "Include a clear summary, environment, reproducible steps, expected and actual results, evidence such as screenshots/logs, and impact or severity."
+        },
+        {
+          "question": "What are acceptance criteria on a Jira story?",
+          "answer": "They are testable conditions that define when the story is complete and acceptable. They should describe observable behavior, including important negative cases."
+        },
+        {
+          "question": "What does assigning a Jira issue mean?",
+          "answer": "It identifies the person currently responsible for progressing the issue. Assignment does not replace clear ownership, status updates or team collaboration."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "Explain sprint planning, refinement and retrospectives.",
+          "answer": "Refinement clarifies and estimates backlog items. Planning selects and commits work for a sprint. Retrospectives inspect process and create improvement actions."
+        },
+        {
+          "question": "What makes a good user story and acceptance criteria?",
+          "answer": "A user story describes a user, need and outcome. Acceptance criteria are observable, testable conditions covering success and important edge cases."
+        },
+        {
+          "question": "How do you estimate Jira story points?",
+          "answer": "Explain the Jira workflow or issue state, how the team coordinates it, and how to verify traceability to acceptance criteria and tests."
+        },
+        {
+          "question": "How do you prioritize bugs and technical debt?",
+          "answer": "Explain the Jira workflow or issue state, how the team coordinates it, and how to verify traceability to acceptance criteria and tests."
+        },
+        {
+          "question": "How would you split a large Jira story that cannot be completed in one sprint?",
+          "answer": "Split it into independently testable vertical slices that each deliver user value. Keep acceptance criteria clear and avoid splitting only by technical layer when that prevents usable increments."
+        },
+        {
+          "question": "What should a developer do when a story's acceptance criteria are unclear?",
+          "answer": "Raise questions during refinement or with the product owner, document agreed behavior and edge cases, and update acceptance criteria before implementation proceeds."
+        },
+        {
+          "question": "How can a team use Jira to track a production defect?",
+          "answer": "Create a bug with impact, environment, reproduction steps, logs and severity, link it to affected work or release, assign ownership and keep status and resolution evidence current."
+        },
+        {
+          "question": "Why link a pull request or commit to a Jira issue?",
+          "answer": "The link improves traceability between requirement, implementation, review and delivery. Use the team's issue-key convention and ensure the linked work actually satisfies acceptance criteria."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you improve traceability from Jira story to code and tests?",
+          "answer": "Explain the Jira workflow or issue state, how the team coordinates it, and how to verify traceability to acceptance criteria and tests."
+        },
+        {
+          "question": "How do you break down a large ambiguous requirement into deliverable stories?",
+          "answer": "Explain the Jira workflow or issue state, how the team coordinates it, and how to verify traceability to acceptance criteria and tests."
+        },
+        {
+          "question": "How would you manage blocked work and dependencies in Jira?",
+          "answer": "Explain the Jira workflow or issue state, how the team coordinates it, and how to verify traceability to acceptance criteria and tests."
+        },
+        {
+          "question": "How would you improve sprint predictability when many unplanned production issues arrive?",
+          "answer": "Track interrupt work and capacity, reserve an explicit support buffer, classify incidents and review recurring causes. Reforecast transparently rather than hiding unplanned work in estimates."
+        },
+        {
+          "question": "How would you identify bottlenecks using Jira workflow data?",
+          "answer": "Review cycle time, aging work, blocked time, throughput and work-in-progress by status. Validate the data definitions and discuss process causes rather than treating metrics as individual performance scores."
+        },
+        {
+          "question": "How would you manage dependencies between teams in Jira?",
+          "answer": "Represent dependencies explicitly with issue links, identify owners and required-by dates, surface them during planning and monitor blockers. Escalate changes early and keep a shared delivery view."
+        }
+      ]
+    },
+    "Gen AI": {
+      "Beginner": [
+        {
+          "question": "What is Generative AI?",
+          "answer": "Generative AI creates text, code, images or other content using learned patterns. It predicts likely outputs and is not inherently factual or correct."
+        },
+        {
+          "question": "What is a prompt?",
+          "answer": "Explain the AI concept or workflow, show a practical development use, and discuss grounding, privacy, verification and human review."
+        },
+        {
+          "question": "How can a developer use an AI coding assistant?",
+          "answer": "Explain the AI concept or workflow, show a practical development use, and discuss grounding, privacy, verification and human review."
+        },
+        {
+          "question": "Why should AI-generated code be reviewed?",
+          "answer": "Explain the AI concept or workflow, show a practical development use, and discuss grounding, privacy, verification and human review."
+        },
+        {
+          "question": "What is an AI hallucination?",
+          "answer": "Explain the AI concept or workflow, show a practical development use, and discuss grounding, privacy, verification and human review."
+        },
+        {
+          "question": "What is a prompt when using a generative AI tool?",
+          "answer": "A prompt is the instruction and context supplied to the model. Clear goals, constraints, examples and output format usually make responses more useful."
+        },
+        {
+          "question": "Why should generated code be reviewed before committing it?",
+          "answer": "Generated code can contain bugs, insecure patterns, outdated APIs or incorrect assumptions. Run tests, inspect the logic and follow project standards before accepting it."
+        },
+        {
+          "question": "What is a hallucination in generative AI?",
+          "answer": "It is an output presented confidently that is unsupported or incorrect. Verify factual claims against trusted sources, especially for high-impact decisions."
+        },
+        {
+          "question": "What is the difference between a language model and a search engine?",
+          "answer": "A language model generates responses from learned patterns and provided context. A search engine retrieves indexed sources; a tool-using AI system may combine both."
+        },
+        {
+          "question": "What information should you avoid pasting into a public AI assistant?",
+          "answer": "Do not paste passwords, access tokens, customer personal data, confidential source code or restricted company information unless the tool and policy explicitly authorize that use."
+        },
+        {
+          "question": "What is a context window in a language model?",
+          "answer": "It is the amount of input and conversation content the model can consider for a response. Very long context may require summarization or retrieval to keep relevant information available."
+        },
+        {
+          "question": "What does temperature generally control in text generation?",
+          "answer": "Temperature influences output randomness: lower values tend to be more predictable and higher values more varied. It does not make a response more factual."
+        },
+        {
+          "question": "Why is it useful to ask an AI tool to state assumptions?",
+          "answer": "Stated assumptions make gaps visible and easier to verify. They help distinguish facts supplied by the user from guesses made by the model."
+        }
+      ]
+    },
+    "React": {
+      "Beginner": [
+        {
+          "question": "What is React and what is a component?",
+          "answer": "React is a JavaScript library for declarative UIs. A component is a function or class that receives props and returns JSX representing UI. Components compose into a reusable render tree."
+        },
+        {
+          "question": "What is JSX?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "What is the difference between props and state?",
+          "answer": "Props are read-only inputs passed from a parent. State is data managed by a component and updated over time."
+        },
+        {
+          "question": "What does useState do?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "What is conditional rendering?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How do you render a JavaScript value as text in JSX?",
+          "answer": "Place the expression inside braces, for example <p>{user.name}</p>. React escapes text values by default; do not use dangerouslySetInnerHTML for untrusted content."
+        },
+        {
+          "question": "How do you respond to a button click in a React function component?",
+          "answer": "Pass a function to the onClick prop, such as <button onClick={handleSave}>Save</button>. Do not call the function while rendering; disable or label the button while an asynchronous save is in progress."
+        },
+        {
+          "question": "How do you provide a fallback when a React component receives no optional prop?",
+          "answer": "Use a default parameter in a function component or apply a nullish fallback where rendering, for example const label = props.label ?? 'Untitled'. Choose a fallback that does not accidentally replace valid falsy values."
+        },
+        {
+          "question": "What is JSX in React, and is it HTML?",
+          "answer": "JSX is a syntax extension that lets you describe UI using HTML-like markup inside JavaScript. It is transformed into JavaScript calls; it is not HTML text."
+        },
+        {
+          "question": "How do you pass a value from a parent component to a child component?",
+          "answer": "Pass it as a prop: <Profile name={user.name} />. The child reads it from its props and should treat props as read-only."
+        },
+        {
+          "question": "How do you render a list of users in React?",
+          "answer": "Use map(), for example users.map(user => <li key={user.id}>{user.name}</li>). Give each sibling a stable unique key."
+        },
+        {
+          "question": "How do you handle a button click in a React function component?",
+          "answer": "Pass a function to onClick, for example <button onClick={handleSave}>Save</button>. Do not call handleSave() while rendering unless immediate execution is intended."
+        },
+        {
+          "question": "What is the purpose of the key prop when rendering a list?",
+          "answer": "A key gives React a stable identity for each sibling so it can match items between renders. Prefer a stable ID over an array index when items can be reordered or removed."
+        },
+        {
+          "question": "How do you conditionally display a Login or Logout button?",
+          "answer": "Use a conditional expression such as isLoggedIn ? <LogoutButton /> : <LoginButton /> or && when only one branch is needed."
+        },
+        {
+          "question": "How do you update a counter using useState?",
+          "answer": "Call the setter, for example setCount(count + 1). When the next value depends on the previous value, use the functional form setCount(current => current + 1)."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "What is the Virtual DOM?",
+          "answer": "The Virtual DOM is an in-memory representation of UI. React compares prior and next element trees and commits only the calculated changes to the real DOM."
+        },
+        {
+          "question": "Explain useEffect and its dependency array.",
+          "answer": "useEffect runs after rendering and can return cleanup. The dependency array controls reruns: no array runs after every render, [] runs after mount, and listed values rerun when changed."
+        },
+        {
+          "question": "Controlled versus uncontrolled components: what is the difference?",
+          "answer": "Controlled inputs store value in React state and receive updates through events. Uncontrolled inputs store DOM state and are read through refs."
+        },
+        {
+          "question": "What is lifting state up?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "Why are keys needed when rendering lists?",
+          "answer": "Keys provide stable identities for list items across renders. Unique stable keys preserve the correct component state and help reconciliation update or reuse items."
+        },
+        {
+          "question": "How does React Context work?",
+          "answer": "Context exposes a value to descendant components without prop drilling. It suits stable cross-cutting data such as theme or current user; frequently changing values should be memoized or split."
+        },
+        {
+          "question": "Compare useMemo and useCallback.",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How do you handle API loading and error states?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "In React, how would you implement an accessible reusable confirmation modal with a portal, focus management and keyboard dismissal?",
+          "answer": "Render the dialog with createPortal and expose controlled open/onClose props plus title, content and actions. Set role=\"dialog\" and aria-modal=\"true\", label it with aria-labelledby, move focus inside on open, trap Tab, close on Escape when allowed, restore prior focus on close, prevent background scrolling, and clean up listeners. Test keyboard and screen-reader behavior."
+        },
+        {
+          "question": "How do you avoid running an effect repeatedly because an object dependency is recreated on every render?",
+          "answer": "Depend on the primitive fields actually used, move object creation inside the effect, or memoize it with useMemo only when identity stability is needed. Do not suppress exhaustive-deps; ensure every reactive value read by the effect is represented."
+        },
+        {
+          "question": "How would you share form state between sibling React components without adding a state library?",
+          "answer": "Lift the shared state and update handlers to their nearest common parent, then pass the needed values and callbacks as props. Keep local-only state in each child and split components if prop flow becomes difficult to maintain."
+        },
+        {
+          "question": "Why should you not mutate an array stored in React state with push()?",
+          "answer": "Mutating the existing array keeps the same reference and can prevent React from detecting the intended update. Create a new array, for example setItems(items => [...items, newItem])."
+        },
+        {
+          "question": "When should you add a dependency to a useEffect dependency array?",
+          "answer": "Include every reactive value read by the effect, such as props, state and functions declared in the component. This keeps the effect synchronized with the values it uses."
+        },
+        {
+          "question": "How would you fetch data when a React component first mounts?",
+          "answer": "Use an effect for the request or a data-fetching library. Track loading and error states, and clean up or ignore stale results when the component unmounts or the request changes."
+        },
+        {
+          "question": "What is the difference between useEffect and useLayoutEffect?",
+          "answer": "useEffect runs after the browser has had an opportunity to paint. useLayoutEffect runs synchronously after DOM mutations but before paint, so reserve it for layout measurement or visual corrections that must avoid flicker."
+        },
+        {
+          "question": "How do you share state between two sibling React components?",
+          "answer": "Lift the shared state to their closest common parent and pass the value and callbacks as props. For app-wide or deeply shared state, consider Context or a state-management library."
+        },
+        {
+          "question": "What problem does React Context solve, and when should you avoid it?",
+          "answer": "Context passes values through a component tree without manually threading props at every level. Avoid putting frequently changing, broad state in one context if it causes many consumers to re-render; split contexts or use a store when appropriate."
+        },
+        {
+          "question": "What is a controlled input in React?",
+          "answer": "A controlled input gets its value from React state and updates that state in onChange. The displayed value is therefore driven by the component rather than only by the DOM."
+        },
+        {
+          "question": "How do you prevent a form submission from reloading the page in React?",
+          "answer": "Handle the form's onSubmit event and call event.preventDefault(), then validate and process the form data in the handler."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you diagnose unnecessary React re-renders?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "Explain reconciliation and the role of keys.",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "When would you use useReducer instead of useState?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How would you structure state management in a large React app?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "Explain code splitting and lazy loading.",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How do stale closures occur in hooks?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How would you test a component that fetches data?",
+          "answer": "Explain the React data-flow or lifecycle behavior, show a small JSX example, and discuss state ownership, re-renders, dependencies or cleanup."
+        },
+        {
+          "question": "How would you prevent a stale React data request from updating state after a route parameter changes?",
+          "answer": "Abort the prior fetch with AbortController in effect cleanup and ignore AbortError, or use a request identity guard. Include the route parameter in the effect dependencies and verify loading, error and empty states for each change."
+        },
+        {
+          "question": "When can React.memo, useMemo and useCallback make performance worse rather than better?",
+          "answer": "They add comparison and retention costs and can obscure code without preventing meaningful work. Use the React Profiler to locate repeated expensive renders, stabilize only relevant identities, and verify improvement rather than memoizing everything."
+        },
+        {
+          "question": "How would you keep a large React feature's state consistent across a multi-step workflow?",
+          "answer": "Model the workflow as explicit state and transitions, often with useReducer or a domain state machine, and validate transitions at the boundary. Separate server cache from transient UI state, define reset/navigation behavior, and test invalid and concurrent transitions."
+        },
+        {
+          "question": "A React page re-renders many expensive child components after a small input change. How would you diagnose and optimize it?",
+          "answer": "Profile with React DevTools Profiler first. Then narrow state ownership, split components, and use memo, useMemo or useCallback only where stable props avoid measured work. Check context updates and list keys."
+        },
+        {
+          "question": "How would you avoid race conditions when a user rapidly changes a search query?",
+          "answer": "Use AbortController in an effect cleanup or a data-fetching library that cancels/ignores stale requests. Ensure only the latest query is allowed to update the displayed results."
+        },
+        {
+          "question": "What are the risks of using array indexes as keys in a reorderable list?",
+          "answer": "React may associate component state and DOM with the wrong item after insertion, deletion or reordering. Use stable identifiers from the data instead."
+        },
+        {
+          "question": "How would you design error handling for a React application with route-level pages?",
+          "answer": "Use error boundaries around meaningful UI regions and route-level error elements where supported. Handle expected request failures in data state, provide retry paths, and log diagnostic context without exposing secrets."
+        },
+        {
+          "question": "Explain hydration mismatch in a server-rendered React application and how you would debug it.",
+          "answer": "A mismatch occurs when the initial client render differs from server HTML. Check nondeterministic values, browser-only APIs, locale/time output and conditional markup; make initial rendering deterministic and isolate client-only behavior."
+        },
+        {
+          "question": "How would you structure a large React feature to keep data fetching, UI and business logic maintainable?",
+          "answer": "Separate route/container orchestration, reusable presentational components, domain hooks and API modules. Keep state close to its consumers, define typed boundaries, and test business logic independently from rendering."
+        },
+        {
+          "question": "When is useReducer a better choice than multiple useState calls?",
+          "answer": "Use useReducer when state transitions are related, involve several fields, or benefit from explicit action-driven updates. It centralizes transition logic and makes complex state changes easier to test."
+        },
+        {
+          "question": "How would you prevent an effect from repeatedly firing because a dependency is recreated on every render?",
+          "answer": "Identify whether the dependency is genuinely reactive. Move stable values outside the component, derive values inside the effect, or memoize a callback/object when its identity must be stable; do not suppress dependencies blindly."
+        }
+      ]
+    },
+    "UI Engineering & Security": {
+      "Beginner": [
+        {
+          "question": "What is responsive web design?",
+          "answer": "Responsive design adapts layout and content using fluid sizing, flexible grids, media/container queries and optimized assets across screen sizes and zoom levels."
+        },
+        {
+          "question": "What is the difference between localStorage and sessionStorage?",
+          "answer": "localStorage persists across browser sessions; sessionStorage is scoped to a tab session. Both are accessible to JavaScript, so neither is suitable for secrets."
+        },
+        {
+          "question": "Why should passwords not be stored in browser storage?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "What is CORS?",
+          "answer": "Cross-Origin Resource Sharing is a browser security mechanism controlled by server response headers that permits specified origins to access resources."
+        },
+        {
+          "question": "Why is HTTPS important?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "What does the browser do when it receives an HTML page?",
+          "answer": "It parses HTML into the DOM, parses CSS into style information, calculates layout, paints pixels and composites layers. JavaScript can modify the DOM and trigger updates."
+        },
+        {
+          "question": "Why should a password field use type=\"password\"?",
+          "answer": "It masks the characters visually and gives the browser password-field semantics. It does not encrypt the value or make insecure transport safe; use HTTPS and secure authentication."
+        },
+        {
+          "question": "What is the purpose of a label element in a form?",
+          "answer": "A label gives a form control an accessible name. Associate it using for and the control's id, or wrap the control inside the label."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How would you handle sensitive information in a UI application?",
+          "answer": "Do not rely on browser-side encryption to hide a secret from the user. Keep secrets and authorization decisions on the server. Use HTTPS, minimize client exposure, avoid localStorage for sensitive tokens, consider Secure/HttpOnly/SameSite cookies, mask sensitive values and never log them. Encrypt data at the trusted server/storage layer."
+        },
+        {
+          "question": "Where should access tokens be stored? Explain trade-offs.",
+          "answer": "There is no universal choice. HttpOnly Secure SameSite cookies reduce JavaScript access but require CSRF protection. In-memory storage is less persistent but is lost on reload. Avoid long-lived tokens in localStorage because XSS can read them."
+        },
+        {
+          "question": "How do you prevent XSS when rendering user-provided content?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "What is CSRF and how can it be mitigated?",
+          "answer": "CSRF tricks a browser into sending an authenticated request. Mitigations include SameSite cookies, anti-CSRF tokens and server-side origin checks."
+        },
+        {
+          "question": "How would you protect UI routes based on user roles?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you handle API errors and unauthorized responses consistently?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "What accessibility checks do you perform before release?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How would you improve a slow-loading page?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How would you implement client-side pagination?",
+          "answer": "Maintain page and page-size state, slice or request the current page, disable boundaries, preserve filters and display total/count metadata. Server-side pagination is preferable for large datasets."
+        },
+        {
+          "question": "How would you implement infinite scrolling?",
+          "answer": "Observe a sentinel with IntersectionObserver or scroll position, request the next cursor page, deduplicate results and guard concurrent requests. Show loading and stop when no next page exists."
+        },
+        {
+          "question": "How do you implement a searchable and sortable data table?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you show loading, empty and error states?",
+          "answer": "Represent request state explicitly and render skeleton or spinner for loading, empty guidance for valid zero results and retryable error UI for failures."
+        },
+        {
+          "question": "How do you debounce search input?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you virtualize a very large list?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you preserve form state across navigation?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you implement optimistic UI updates?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you cancel stale API requests?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you implement role-based UI navigation?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you prevent duplicate submissions?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you implement retry and timeout handling?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you handle a failed retryable form submission without losing the user's entered data?",
+          "answer": "Keep the form values in controlled or form-library state, show a specific failure message, and allow retry only for retryable failures. Prevent duplicate submissions, preserve values, and clear or redirect only after confirmed success."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Design a secure frontend authentication flow using HttpOnly cookies.",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "Why does client-side encryption not make a secret safe from the user or an attacker controlling the browser?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How would you implement Content Security Policy?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How do you defend against DOM-based XSS?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How would you handle session expiry across multiple tabs?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        },
+        {
+          "question": "How would you minimize sensitive data in browser memory, logs and telemetry?",
+          "answer": "Explain the UI implementation or security flow, show a practical pattern, and discuss loading/error states, accessibility, performance and trusted server controls."
+        }
+      ]
+    },
+    "Clean Code": {
+      "Beginner": [
+        {
+          "question": "What makes a variable or function name clear and maintainable?",
+          "answer": "Use names that reveal intent and domain meaning, such as totalPrice rather than x. Keep a consistent vocabulary, avoid misleading abbreviations, and make names match the behavior."
+        },
+        {
+          "question": "Why should a function usually do one focused job?",
+          "answer": "A focused function is easier to understand, test and reuse because it has fewer reasons to change. Split unrelated responsibilities into clearly named functions while keeping the overall flow readable."
+        },
+        {
+          "question": "What is code duplication, and why can it become a maintenance problem?",
+          "answer": "Duplicated logic must be changed in multiple places and can drift over time. Extract a shared abstraction when the behavior is genuinely the same; avoid premature abstractions for code that only looks similar."
+        },
+        {
+          "question": "Why should a function usually do one clearly defined job?",
+          "answer": "A focused function is easier to name, test, reuse and change. Split unrelated responsibilities when doing so improves cohesion rather than creating needless tiny functions."
+        },
+        {
+          "question": "What is a magic number in code?",
+          "answer": "A magic number is an unexplained literal used directly in logic. Replace meaningful repeated values with named constants so intent and changes are clearer."
+        },
+        {
+          "question": "Why is duplicated business logic risky?",
+          "answer": "Copies can drift when a rule changes, producing inconsistent behavior. Extract shared logic when the duplication represents the same concept and abstraction is genuinely useful."
+        },
+        {
+          "question": "What makes a useful code comment?",
+          "answer": "A useful comment explains why a non-obvious decision exists, a constraint or a trade-off. Avoid comments that merely repeat what clear code already says."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How would you refactor a long function that validates input, writes to a database and sends notifications?",
+          "answer": "Separate parsing/validation, persistence and notification into cohesive units with explicit inputs and results. Preserve behavior with tests, make transaction and failure boundaries clear, and avoid hiding orchestration behind excessive indirection."
+        },
+        {
+          "question": "How do you decide whether two similar code blocks should become a shared abstraction?",
+          "answer": "Compare their underlying rules and expected change reasons, not just their current syntax. Extract when a stable shared concept exists; otherwise keep the code separate to avoid condition-heavy abstractions that couple unrelated behavior."
+        },
+        {
+          "question": "What should you consider before changing a poorly named public method in a shared library?",
+          "answer": "Check callers, API compatibility and versioning policy. Prefer a deprecation path or compatibility wrapper when external consumers depend on it, update tests and documentation, and use the clearer name for new code."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you improve a legacy module with poor structure while keeping production risk low?",
+          "answer": "Map behavior and dependencies, add characterization tests around critical paths, then make small behavior-preserving refactors behind stable interfaces. Monitor releases and separate cleanup from functional changes so regressions are attributable."
+        },
+        {
+          "question": "How do you balance clean-code principles with delivery deadlines and performance requirements?",
+          "answer": "Optimize for clear, tested code that meets measured requirements. Avoid speculative abstractions and premature optimization, but document intentional compromises, contain technical debt and revisit it when evidence or change cost warrants."
+        },
+        {
+          "question": "A shared abstraction has accumulated many flags and special cases. How would you determine whether to redesign it?",
+          "answer": "Identify callers, variation points and change history, then check whether the abstraction represents one coherent concept. Use tests and change impact to compare splitting or compositional alternatives; migrate incrementally and preserve caller contracts."
+        }
+      ]
+    },
+    "SOLID": {
+      "Beginner": [
+        {
+          "question": "What does the Single Responsibility Principle mean for a service class?",
+          "answer": "A class should have one cohesive responsibility and one primary reason to change. For example, keep report formatting separate from database persistence when those concerns evolve independently."
+        },
+        {
+          "question": "Explain the Open/Closed Principle with a payment-method example.",
+          "answer": "A design should allow new behavior through extension without repeatedly modifying stable code. A payment interface with separate card and bank-transfer implementations can add a method without a growing conditional in the checkout flow."
+        },
+        {
+          "question": "What does the Liskov Substitution Principle require?",
+          "answer": "An implementation must be usable wherever its base type is expected without breaking documented behavior or strengthening preconditions. Subtypes should honor the base contract, including valid inputs, outputs and error expectations."
+        },
+        {
+          "question": "What does the Single Responsibility Principle mean?",
+          "answer": "A module should have one cohesive responsibility and one primary reason to change. Separate concerns that evolve independently."
+        },
+        {
+          "question": "What does the Open/Closed Principle encourage?",
+          "answer": "Software entities should be open for extension but closed for modification. Add new behavior through suitable abstractions rather than repeatedly editing stable existing logic."
+        },
+        {
+          "question": "What is dependency inversion in simple terms?",
+          "answer": "High-level business logic should depend on abstractions, not concrete low-level implementations. Injecting an interface makes dependencies replaceable and easier to test."
+        },
+        {
+          "question": "Why is a very large interface difficult for consumers?",
+          "answer": "Clients may be forced to depend on methods they do not use. Interface Segregation recommends smaller role-focused contracts."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How does the Interface Segregation Principle help a client that only needs read access?",
+          "answer": "Split a broad interface into smaller role-based contracts so a read-only client does not depend on write methods it cannot use. This reduces accidental coupling and makes test doubles and implementations simpler."
+        },
+        {
+          "question": "How would you apply Dependency Inversion to a service that directly constructs an email provider?",
+          "answer": "Make the high-level service depend on an abstraction such as NotificationSender and inject an implementation. Production can use a provider adapter while tests supply a deterministic fake; keep the abstraction at a useful domain boundary."
+        },
+        {
+          "question": "A subclass overrides a method but throws for a valid base-class input. Which SOLID principle is violated, and how would you redesign it?",
+          "answer": "This violates Liskov Substitution because callers relying on the base contract cannot safely use the subtype. Redesign the hierarchy around a smaller valid contract, composition, or distinct types that express the differing capability."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you use SOLID principles to design extensible discount rules without building an over-engineered framework?",
+          "answer": "Define a small discount-rule contract around stable behavior, compose a few concrete rules, and keep orchestration separate. Add an extension point only where real variation exists; test rule interactions, ordering and invalid combinations."
+        },
+        {
+          "question": "When can strict application of the Open/Closed Principle make a system harder to maintain?",
+          "answer": "Excessive extension points can create indirection and speculative abstractions before variation is known. Prefer simple code until a real change pattern appears, then introduce the narrowest extension seam supported by tests and concrete use cases."
+        },
+        {
+          "question": "How would you identify and correct a Dependency Inversion violation across service, domain and infrastructure layers?",
+          "answer": "Trace imports and construction paths to see whether domain policy depends on database or vendor details. Move the required contract toward the policy layer, implement adapters in infrastructure, and compose them at the application boundary."
+        }
+      ]
+    },
+    "SonarQube": {
+      "Beginner": [
+        {
+          "question": "What does SonarQube analyze in a software project?",
+          "answer": "SonarQube analyzes source code for issues such as bugs, vulnerabilities and maintainability smells, and can report coverage and duplication when those reports are supplied. Findings need engineering review and do not replace tests or security review."
+        },
+        {
+          "question": "What is a SonarQube Quality Gate?",
+          "answer": "A Quality Gate evaluates configured conditions, commonly on new code, and reports whether the analysis meets the team's quality policy. CI can use the result to block or allow a merge."
+        },
+        {
+          "question": "Does running SonarQube automatically measure test coverage?",
+          "answer": "Coverage tools execute tests and produce coverage reports; SonarQube imports supported reports during analysis. A high coverage percentage does not prove assertions are meaningful or behavior is correct."
+        },
+        {
+          "question": "What is a code smell reported by SonarQube?",
+          "answer": "A code smell is a maintainability issue, such as duplicated logic or overly complex code. It is not necessarily a runtime bug but may increase change cost."
+        },
+        {
+          "question": "What is a Quality Gate in SonarQube?",
+          "answer": "A Quality Gate is a set of conditions used to judge whether analysis results meet agreed quality thresholds. A pipeline can use its result to decide whether to pass."
+        },
+        {
+          "question": "Why does SonarQube need test coverage reports?",
+          "answer": "Coverage reports tell SonarQube which code was exercised by tests. SonarQube does not create meaningful coverage by itself; the test tool must generate and supply the report."
+        },
+        {
+          "question": "What is the difference between a bug and a vulnerability finding?",
+          "answer": "A bug indicates code likely to behave incorrectly. A vulnerability indicates a potential security weakness that could be exploited; both findings require review."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How would you configure a Quality Gate to improve new code without blocking a team on all legacy issues?",
+          "answer": "Apply conditions to new code, such as no new blocker issues and an agreed minimum coverage target, while tracking legacy debt separately. Pilot thresholds against real project results and make the CI failure visible with actionable guidance."
+        },
+        {
+          "question": "A SonarQube issue appears to be a false positive. What steps would you take?",
+          "answer": "Inspect the rule, code path and analyzer context, then validate the behavior with tests or security evidence. If it is truly a false positive, use the project's documented narrow suppression or issue disposition with rationale and review rather than disabling the rule broadly."
+        },
+        {
+          "question": "Why might a pull request show different SonarQube findings from a full branch scan?",
+          "answer": "Pull-request analysis focuses on changed code and may use a target branch baseline, while full analysis evaluates the branch more broadly. Check branch configuration, analysis parameters, report paths and scanner version before comparing results."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "How would you integrate SonarQube analysis into CI so a failed analysis is reliable and actionable?",
+          "answer": "Run the scanner after compiling and producing test/coverage reports, wait for the Quality Gate result, and fail the pipeline on a genuine gate failure. Pin compatible scanner configuration, surface report links and logs, and distinguish infrastructure errors from code findings."
+        },
+        {
+          "question": "How would you evolve SonarQube Quality Profiles and Gates across several repositories?",
+          "answer": "Start with shared, version-controlled standards and a pilot, then roll out incrementally with ownership and change communication. Scope gates to new code where appropriate, monitor false-positive and failure rates, and provide a controlled exception process."
+        },
+        {
+          "question": "A project reports high coverage but recurring production defects. How would you use SonarQube data without treating its metrics as a proxy for quality?",
+          "answer": "Correlate new-code findings, change hotspots and coverage with incident-prone paths, then inspect missing behavioral, boundary and integration tests. Add tests for observed failure modes and review whether the gate rewards useful assertions rather than line execution alone."
+        }
+      ]
+    },
+    "AWS": {
+      "Beginner": [
+        {
+          "question": "What is an AWS Region, and how is it different from an Availability Zone?",
+          "answer": "A Region is a separate geographic area containing multiple Availability Zones. An Availability Zone is an isolated location within a Region; distributing resources across zones can improve availability while keeping data-residency and latency requirements in view."
+        },
+        {
+          "question": "What are Amazon S3 and Amazon EC2 commonly used for?",
+          "answer": "S3 is object storage for files, backups and static assets. EC2 provides virtual machine instances for running software with control over the operating system and runtime."
+        },
+        {
+          "question": "Why should an application use an IAM role instead of embedding AWS access keys in source code?",
+          "answer": "An IAM role provides temporary credentials to an authorized workload and can be scoped to least privilege. Embedded keys can leak through source history or logs and are difficult to rotate safely."
+        },
+        {
+          "question": "What is Amazon S3 commonly used for?",
+          "answer": "S3 is object storage used for files such as images, documents, backups and static assets. Objects are stored in buckets and access should be controlled with IAM and bucket policies."
+        },
+        {
+          "question": "What is the purpose of an IAM role?",
+          "answer": "An IAM role provides temporary permissions that a trusted user or AWS service can assume. It avoids embedding long-lived access keys in application code."
+        },
+        {
+          "question": "What is Amazon EC2?",
+          "answer": "EC2 provides virtual compute instances in AWS. You choose instance characteristics and manage the operating system and application unless using a higher-level managed service."
+        },
+        {
+          "question": "Why should an S3 bucket usually block public access by default?",
+          "answer": "Blocking public access reduces accidental exposure of stored objects. Grant only the specific access required through least-privilege policies or controlled delivery mechanisms."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How would an EC2 application securely access a specific S3 bucket without long-lived credentials?",
+          "answer": "Attach an instance profile role with narrowly scoped S3 actions and bucket/resource ARNs, and restrict the bucket policy as needed. Keep the bucket private, enable encryption and audit access through CloudTrail or S3 logging."
+        },
+        {
+          "question": "How would you make a web application running on EC2 tolerate one Availability Zone failure?",
+          "answer": "Run instances across multiple Availability Zones behind an Application Load Balancer, use health checks and an Auto Scaling group, and keep state in resilient services such as Multi-AZ RDS or S3 rather than local instance disks."
+        },
+        {
+          "question": "Which AWS services would you use to collect application logs, metrics and alarms?",
+          "answer": "CloudWatch Logs collects logs, CloudWatch Metrics stores measurements, and CloudWatch Alarms evaluates thresholds or anomaly conditions and can notify or trigger actions. Define useful dimensions, retention and actionable alarm thresholds."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Design a highly available AWS architecture for a stateless web API with a relational database.",
+          "answer": "Place an Application Load Balancer across public subnets, API tasks or instances across private subnets in multiple Availability Zones, and a Multi-AZ RDS database in private subnets. Add least-privilege IAM, secrets management, encryption, health checks, backups, observability and tested recovery procedures."
+        },
+        {
+          "question": "How would you deploy a risky API change on AWS and roll it back safely if error rates increase?",
+          "answer": "Use a staged canary or blue/green rollout with health and business metrics, automated alarms and a fast traffic rollback. Keep database changes backward-compatible across versions, manage configuration and secrets safely, and rehearse rollback rather than assuming it works."
+        },
+        {
+          "question": "How would you investigate an AWS cost increase without weakening availability or security controls?",
+          "answer": "Break costs down by service, account, tag and time using Cost Explorer and budgets, then correlate them with utilization and deployments. Right-size measured overprovisioning, remove unused resources, tune storage/lifecycle policies, and validate that changes preserve redundancy, retention and access controls."
+        }
+      ]
+    },
+    "SQL": {
+      "Beginner": [
+        {
+          "question": "What is the difference between a primary key and a foreign key?",
+          "answer": "A primary key uniquely identifies a row and cannot be null. A foreign key references a key in another table and enforces a relationship, subject to the database's constraint rules."
+        },
+        {
+          "question": "How do INNER JOIN and LEFT JOIN differ?",
+          "answer": "INNER JOIN returns rows with matching values in both inputs. LEFT JOIN returns every row from the left input and matching right-side values, using NULL where no match exists."
+        },
+        {
+          "question": "What is the difference between WHERE and HAVING?",
+          "answer": "WHERE filters input rows before grouping and aggregation. HAVING filters groups after GROUP BY and can use aggregate expressions such as COUNT(*) or SUM(amount)."
+        },
+        {
+          "question": "How do you retrieve every column from a table named employees?",
+          "answer": "Use SELECT * FROM employees;. In production queries, listing the required columns is often clearer and avoids transferring unnecessary data."
+        },
+        {
+          "question": "How do you filter rows where salary is greater than 50000?",
+          "answer": "Use SELECT ... FROM employees WHERE salary > 50000;. The WHERE clause filters rows before the result is returned."
+        },
+        {
+          "question": "What does ORDER BY do in SQL?",
+          "answer": "ORDER BY sorts the result by one or more columns. Use ASC for ascending order and DESC for descending order."
+        },
+        {
+          "question": "What is the difference between COUNT(*) and COUNT(column)?",
+          "answer": "COUNT(*) counts rows. COUNT(column) counts only rows where that column is not NULL."
+        }
+      ],
+      "Intermediate": [
+        {
+          "question": "How would you find the three highest-paid employees in each department using SQL?",
+          "answer": "Use ROW_NUMBER() or DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC), then filter the ranked result to the desired rank. Choose ROW_NUMBER when exactly three rows are needed and DENSE_RANK when salary ties should share rank."
+        },
+        {
+          "question": "What trade-offs should you consider before adding an index to a frequently queried table?",
+          "answer": "An index can reduce reads for selective filters, joins or ordering, but costs storage and makes inserts, updates and deletes more expensive. Use query plans and workload measurements to choose useful column order and avoid redundant indexes."
+        },
+        {
+          "question": "How would you update an account balance and write a transaction record atomically?",
+          "answer": "Perform both writes in a database transaction and commit only if both succeed; otherwise roll back. Add suitable constraints and concurrency controls, and use idempotency or unique request keys to handle client retries safely."
+        }
+      ],
+      "Advanced": [
+        {
+          "question": "Two concurrent transactions read the same inventory quantity and both sell the last item. How would you prevent overselling?",
+          "answer": "Use a conditional atomic update such as UPDATE ... SET quantity = quantity - 1 WHERE id = ? AND quantity > 0 and verify the affected row count, or lock the row within a transaction. Choose isolation and retry behavior appropriate to the database."
+        },
+        {
+          "question": "How would you diagnose a slow SQL query using an execution plan?",
+          "answer": "Inspect estimated and actual plans for full scans, poor cardinality estimates, expensive joins, sorts and repeated lookups. Compare row counts and predicates, then test targeted index or query changes against representative data and measure end-to-end latency."
+        },
+        {
+          "question": "How would you implement stable pagination for a large table while rows are being inserted?",
+          "answer": "Prefer keyset pagination using a unique, indexed ordering key and a cursor based on the last returned values. Offset pagination can become slower and shift rows as data changes; define tie-breaking order and snapshot/consistency expectations."
+        }
+      ]
+    }
+  }
+}

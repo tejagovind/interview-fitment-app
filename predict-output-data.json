@@ -1,0 +1,225 @@
+{
+  "levels": {
+    "Beginner": [
+      {
+        "question": "Predict output: condition=true; function func(){ console.log('Hello from function') }; if(condition || func()){ console.log('Inside If block'); }",
+        "code": "const condition = true;\nfunction func(){ console.log('Hello from function'); }\n\nif(condition || func()){\n  console.log('Inside If block');\n}",
+        "answer": "Expected output:\nInside If block\n\nExplanation: condition is true, so JavaScript short-circuits and does not call func()."
+      },
+      {
+        "question": "Predict output when a var variable is logged before assignment.",
+        "code": "function demo(){\n  console.log(value);\n  var value = 10;\n  console.log(value);\n}\n\ndemo();",
+        "answer": "Expected output:\nundefined\n10\n\nExplanation: var declarations are hoisted and initialized with undefined."
+      },
+      {
+        "question": "Predict output of setTimeout and a synchronous console.log.",
+        "code": "setTimeout(() => console.log('Timer'), 0);\nconsole.log('Sync');",
+        "answer": "Expected output:\nSync\nTimer\n\nExplanation: synchronous code executes first; setTimeout runs later through the task queue."
+      },
+      {
+        "question": "Predict the output of a post-increment expression.",
+        "code": "let count = 4;\nconsole.log(count++);\nconsole.log(count);",
+        "answer": "Expected output:\n4\n5\n\nExplanation: Post-increment returns the current value first, then increments the variable."
+      },
+      {
+        "question": "Predict the output of string and number addition.",
+        "code": "console.log('5' + 2);\nconsole.log('5' - 2);",
+        "answer": "Expected output:\n52\n3\n\nExplanation: The + operator concatenates when one operand is a string. The - operator converts operands to numbers."
+      },
+      {
+        "question": "Predict the output of a truthy/falsy OR expression.",
+        "code": "console.log(0 || 'fallback');\nconsole.log('ready' || 'fallback');",
+        "answer": "Expected output:\nfallback\nready\n\nExplanation: || returns the first truthy operand, not necessarily a Boolean. Zero is falsy; a non-empty string is truthy."
+      },
+      {
+        "question": "Predict the output of array length after push and pop.",
+        "code": "const values = [10, 20];\nvalues.push(30);\nconsole.log(values.length);\nvalues.pop();\nconsole.log(values.length);",
+        "answer": "Expected output:\n3\n2\n\nExplanation: push adds one element and pop removes the last element, so the length changes from 2 to 3 and back to 2."
+      },
+      {
+        "question": "Predict the output of a let variable inside a loop.",
+        "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+        "answer": "Expected output:\n0\n1\n2\n\nExplanation: The loop starts at zero, runs while i is less than three, and increments i after each iteration. let is block-scoped."
+      }
+    ],
+    "Intermediate": [
+      {
+        "question": "Predict output when regular and arrow functions access this inside setTimeout (UserComponent / username example).",
+        "code": "class UserComponent {\n  username = 'John Doe';\n\n  ngOnInit(){\n    setTimeout(function(){ console.log('Case A:', this.username); }, 0);\n    setTimeout(() => { console.log('Case B:', this.username); }, 0);\n  }\n}\n\nconst user = new UserComponent();\nuser.ngOnInit();",
+        "answer": "Expected output:\nCase A: undefined\nCase B: John Doe\n\nExplanation: the regular function receives its own this, while the arrow function captures this from ngOnInit()."
+      },
+      {
+        "question": "Predict output of Promise.then compared with setTimeout.",
+        "code": "console.log('Start');\n\nPromise.resolve().then(() => console.log('Promise'));\nsetTimeout(() => console.log('Timer'), 0);\n\nconsole.log('End');",
+        "answer": "Expected output:\nStart\nEnd\nPromise\nTimer\n\nExplanation: Promise callbacks enter the microtask queue, while timers enter the task queue."
+      },
+      {
+        "question": "Predict output of a var loop with callbacks.",
+        "code": "for (var i = 1; i <= 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+        "answer": "Expected output:\n4\n4\n4\n\nExplanation: var is function-scoped, so all callbacks share the same i variable. Its final value is 4."
+      },
+      {
+        "question": "Predict output of object property shorthand and destructuring.",
+        "code": "const name = 'Asha';\nconst user = { name };\nconst { name: username } = user;\nconsole.log(username);\nconsole.log(user);",
+        "answer": "Expected output:\nAsha\n{ name: 'Asha' }\n\nExplanation: shorthand creates the name property and destructuring renames it to username."
+      },
+      {
+        "question": "Predict output of array destructuring with missing values.",
+        "code": "const [a, b, c] = [10];\nconsole.log(a, b, c);",
+        "answer": "Expected output:\n10 undefined undefined\n\nExplanation: missing array elements receive undefined."
+      },
+      {
+        "question": "Predict output of optional chaining and nullish coalescing.",
+        "code": "const user = null;\nconsole.log(user?.name);\nconsole.log(0 ?? 5);\nconsole.log(0 || 5);",
+        "answer": "Expected output:\nundefined\n0\n5\n\nExplanation: optional chaining returns undefined; ?? checks nullish values; || checks all falsy values."
+      },
+      {
+        "question": "Predict output of spread into arrays and objects.",
+        "code": "const a = [1, 2];\nconst b = [...a, 3];\nconst x = { a: 1 };\nconst y = { ...x, b: 2 };\nconsole.log(b);\nconsole.log(y);",
+        "answer": "Expected output:\n[1, 2, 3]\n{ a: 1, b: 2 }\n\nExplanation: spread copies array elements or enumerable object properties."
+      },
+      {
+        "question": "Predict output of map, forEach and async callbacks.",
+        "code": "[1, 2].map(async n => n * 2).forEach(p => p.then(console.log));",
+        "answer": "Expected output:\n2\n4\n\nExplanation: map creates Promises and forEach does not await them."
+      },
+      {
+        "question": "Predict output of Object.keys(), Object.values() and Object.entries().",
+        "code": "const x = { a: 1, b: 2 };\nconsole.log(Object.keys(x));\nconsole.log(Object.values(x));\nconsole.log(Object.entries(x));",
+        "answer": "Expected output:\n['a', 'b']\n[1, 2]\n[['a', 1], ['b', 2]]\n\nExplanation: keys, values and entries expose object members in different forms."
+      },
+      {
+        "question": "Predict output of default parameters and arguments.",
+        "code": "function greet(name = 'Guest'){ console.log(name, arguments.length); }\ngreet();\ngreet('Asha');",
+        "answer": "Expected output:\nGuest 0\nAsha 1\n\nExplanation: default parameters apply only for missing or undefined arguments."
+      },
+      {
+        "question": "Predict output of a promise created with Promise.reject().",
+        "code": "Promise.reject('Failed').catch(error => console.log(error));",
+        "answer": "Expected output:\nFailed\n\nExplanation: catch receives the Promise rejection reason."
+      },
+      {
+        "question": "Predict output of Promise.all with one rejected promise.",
+        "code": "Promise.all([Promise.resolve(1), Promise.reject('Error'), Promise.resolve(3)])\n  .catch(error => console.log(error));",
+        "answer": "Expected output:\nError\n\nExplanation: Promise.all rejects immediately when one input rejects."
+      },
+      {
+        "question": "Predict output of Promise.resolve().then(...) chained twice.",
+        "code": "Promise.resolve(2).then(n => n * 3).then(n => console.log(n));",
+        "answer": "Expected output:\n6\n\nExplanation: fulfillment values pass through each then callback."
+      },
+      {
+        "question": "Predict output of an async function that throws.",
+        "code": "async function run(){ throw new Error('Failed'); }\nrun().catch(error => console.log(error.message));",
+        "answer": "Expected output:\nFailed\n\nExplanation: a throw inside an async function rejects its returned Promise."
+      },
+      {
+        "question": "Predict output of a for loop with await.",
+        "code": "async function run(){\n  for (const n of [1, 2, 3]) {\n    await Promise.resolve();\n    console.log(n);\n  }\n}\nrun();",
+        "answer": "Expected output:\n1\n2\n3\n\nExplanation: await pauses each loop iteration sequentially."
+      },
+      {
+        "question": "Predict output of Array.sort() with a numeric array.",
+        "code": "const nums = [2, 10, 1];\nconsole.log(nums.sort((a, b) => a - b));",
+        "answer": "Expected output:\n[1, 2, 10]\n\nExplanation: the comparator subtracts b from a for ascending order."
+      },
+      {
+        "question": "Predict output of deep versus shallow object copying.",
+        "code": "const original = { nested: { value: 1 } };\nconst shallow = { ...original };\nshallow.nested.value = 2;\nconsole.log(original.nested.value);",
+        "answer": "Expected output:\n2\n\nExplanation: object spread copies only the top level; nested objects remain shared."
+      },
+      {
+        "question": "Predict output of call, apply and bind.",
+        "code": "function show(){ console.log(this.name); }\nconst user = { name: 'Asha' };\nshow.call(user);\nshow.apply(user);\nshow.bind(user)();",
+        "answer": "Expected output:\nAsha\nAsha\nAsha\n\nExplanation: call and apply invoke immediately; bind returns a bound function."
+      },
+      {
+        "question": "Predict output of a class constructor and inherited method.",
+        "code": "class A { constructor(){ this.name = 'A'; } }\nclass B extends A { show(){ console.log(this.name); } }\nnew B().show();",
+        "answer": "Expected output:\nA\n\nExplanation: derived construction initializes the parent instance and inherited methods use it."
+      },
+      {
+        "question": "Predict output of getter and setter properties.",
+        "code": "const obj = { _value: 0, get value(){ return this._value; }, set value(v){ this._value = v * 2; } };\nobj.value = 3;\nconsole.log(obj.value);",
+        "answer": "Expected output:\n6\n\nExplanation: assignment invokes the setter and reading invokes the getter."
+      },
+      {
+        "question": "Predict output of a WeakMap or WeakSet.",
+        "code": "const key = {};\nconst weak = new WeakMap();\nweak.set(key, 'value');\nconsole.log(weak.get(key));",
+        "answer": "const key = {};\nconst weak = new WeakMap();\nweak.set(key, 'value');\nconsole.log(weak.get(key));"
+      },
+      {
+        "question": "Predict output of setTimeout inside Promise handlers.",
+        "code": "Promise.resolve().then(() => console.log('Promise'));\nsetTimeout(() => console.log('Timer'), 0);",
+        "answer": "Expected output:\nPromise\nTimer\n\nExplanation: Promise handlers are microtasks and run before timer tasks."
+      },
+      {
+        "question": "Predict output of queueMicrotask and setImmediate.",
+        "code": "queueMicrotask(() => console.log('Microtask'));\nsetTimeout(() => console.log('Timer'), 0);",
+        "answer": "Expected output:\nMicrotask\nTimer\n\nExplanation: microtasks drain after the current stack before timer tasks."
+      },
+      {
+        "question": "Predict the output when a shallow copy shares a nested object.",
+        "code": "const original = { user: { name: 'Mia' } };\nconst copy = { ...original };\ncopy.user.name = 'Noah';\nconsole.log(original.user.name);",
+        "answer": "Expected output:\nNoah\n\nExplanation: Spread creates a shallow copy. The nested user object is still shared by original and copy."
+      },
+      {
+        "question": "Predict the output of Promise callbacks and a timer.",
+        "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+        "answer": "Expected output:\nA\nD\nC\nB\n\nExplanation: Synchronous statements run first. Promise reactions are microtasks and run before timer callbacks such as setTimeout."
+      },
+      {
+        "question": "Predict the output of map when the callback omits return.",
+        "code": "const result = [1, 2, 3].map(n => { n * 2; });\nconsole.log(result);",
+        "answer": "Expected output:\n[undefined, undefined, undefined]\n\nExplanation: A block-bodied arrow function needs an explicit return. Without it, each callback returns undefined."
+      },
+      {
+        "question": "Predict the output of a closure created inside a loop using var.",
+        "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+        "answer": "Expected output:\n3\n3\n3\n\nExplanation: var is function-scoped, so all callbacks read the same i after the loop has completed. With let, each iteration has its own binding."
+      },
+      {
+        "question": "Predict the output of nullish coalescing versus OR.",
+        "code": "console.log(0 || 10);\nconsole.log(0 ?? 10);\nconsole.log(null ?? 10);",
+        "answer": "Expected output:\n10\n0\n10\n\nExplanation: || falls back for any falsy value. ?? falls back only for null or undefined, so zero is preserved."
+      }
+    ],
+    "Advanced": [
+      {
+        "question": "Predict output involving async/await, Promise microtasks and timers.",
+        "code": "Expected output: Add the expected output`n`nExplanation: Add the explanation",
+        "answer": "Expected output: Add the expected output`n`nExplanation: Add the explanation"
+      },
+      {
+        "question": "Predict output involving closures and let versus var in a loop.",
+        "code": "Expected output: Add the expected output`n`nExplanation: Add the explanation",
+        "answer": "Expected output: Add the expected output`n`nExplanation: Add the explanation"
+      },
+      {
+        "question": "Predict the output when an async function returns a value.",
+        "code": "async function getValue() { return 7; }\nconsole.log(getValue() instanceof Promise);\ngetValue().then(value => console.log(value));",
+        "answer": "Expected output:\ntrue\n7\n\nExplanation: An async function always returns a Promise. Returning 7 fulfills that Promise with the value 7."
+      },
+      {
+        "question": "Predict the output of a Promise chain with a thrown error.",
+        "code": "Promise.resolve(2)\n  .then(value => value * 3)\n  .then(() => { throw new Error('failed'); })\n  .catch(() => 'recovered')\n  .then(console.log);",
+        "answer": "Expected output:\nrecovered\n\nExplanation: The thrown error rejects the chain. catch handles it and returns 'recovered', which is passed to the next then."
+      },
+      {
+        "question": "Predict the output of object reference equality.",
+        "code": "const a = { score: 1 };\nconst b = { score: 1 };\nconst c = a;\nconsole.log(a === b);\nconsole.log(a === c);",
+        "answer": "Expected output:\nfalse\ntrue\n\nExplanation: Objects are compared by reference, not by their property contents. c and a refer to the same object; b is a different object."
+      },
+      {
+        "question": "Predict the output of a finally block in a Promise chain.",
+        "code": "Promise.resolve('done')\n  .finally(() => console.log('cleanup'))\n  .then(value => console.log(value));",
+        "answer": "Expected output:\ncleanup\ndone\n\nExplanation: finally runs during settlement and normally passes the original fulfillment value through to the next then."
+      },
+      {
+        "question": "Predict the output when a microtask queues another microtask.",
+        "code": "console.log('start');\nPromise.resolve().then(() => {\n  console.log('first');\n  Promise.resolve().then(() => console.log('nested'));\n});\nqueueMicrotask(() => console.log('second'));\nconsole.log('end');",
+        "answer": "Expected output:\nstart\nend\nfirst\nsecond\nnested\n\nExplanation: Synchronous logs run first. The first Promise reaction is queued before second; its nested microtask is appended after already queued microtasks."
+      }
+    ]
+  }
+}
